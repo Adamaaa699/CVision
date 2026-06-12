@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-color="blue" data-font="premium">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVision — Studio de Carrière Intelligent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&family=Source+Serif+4:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* ════════════════════════════════════════════════════════════
+   CVision 2.0 — Studio de Carrière Intelligent
+   Design System complet · Local First · 0 serveur
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --accent:#2563eb;--accent-light:#dbeafe;--accent-dark:#1d4ed8;--accent-soft:#eff6ff;
+  --bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--surface:#fff;--border:#e2e8f0;--border2:#cbd5e1;
+  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --green:#16a34a;--red:#dc2626;--amber:#d97706;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.05);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -1px rgba(0,0,0,.06);
+  --shadow-md:0 10px 15px -3px rgba(0,0,0,.07),0 4px 6px -2px rgba(0,0,0,.05);
+  --shadow-lg:0 20px 25px -5px rgba(0,0,0,.08),0 10px 10px -5px rgba(0,0,0,.04);
+  --shadow-xl:0 25px 50px -12px rgba(0,0,0,.12);
+  --font-body:'DM Sans',sans-serif;--font-display:'Playfair Display',serif;--font-mono:'JetBrains Mono',monospace;
+  --transition:all .2s cubic-bezier(.4,0,.2,1);
+  --sidebar-w:360px;--preview-max:800px;
+  /* Variables dynamiques du document CV */
+  --cv-padding:36px;--cv-gap:18px;--cv-font-scale:1;--cv-line:1.6;
+  --photo-size:90px;--photo-x:0;--photo-y:0;
+}
+[data-color="red"]{--accent:#dc2626;--accent-light:#fee2e2;--accent-dark:#b91c1c;--accent-soft:#fef2f2}
+[data-color="green"]{--accent:#16a34a;--accent-light:#dcfce7;--accent-dark:#15803d;--accent-soft:#f0fdf4}
+[data-color="purple"]{--accent:#7c3aed;--accent-light:#ede9fe;--accent-dark:#6d28d9;--accent-soft:#faf5ff}
+[data-color="orange"]{--accent:#ea580c;--accent-light:#ffedd5;--accent-dark:#c2410c;--accent-soft:#fff7ed}
+[data-color="black"]{--accent:#1e293b;--accent-light:#e2e8f0;--accent-dark:#0f172a;--accent-soft:#f8fafc}
+[data-color="teal"]{--accent:#0d9488;--accent-light:#ccfbf1;--accent-dark:#0f766e;--accent-soft:#f0fdfa}
+[data-color="rose"]{--accent:#e11d48;--accent-light:#ffe4e6;--accent-dark:#be123c;--accent-soft:#fff1f2}
+[data-color="indigo"]{--accent:#4f46e5;--accent-light:#e0e7ff;--accent-dark:#4338ca;--accent-soft:#eef2ff}
+[data-color="cyan"]{--accent:#0891b2;--accent-light:#cffafe;--accent-dark:#0e7490;--accent-soft:#ecfeff}
+[data-color="amber"]{--accent:#d97706;--accent-light:#fef3c7;--accent-dark:#b45309;--accent-soft:#fffbeb}
+[data-color="bordeaux"]{--accent:#9f1239;--accent-light:#fecdd3;--accent-dark:#881337;--accent-soft:#fff1f2}
+[data-color="forest"]{--accent:#166534;--accent-light:#dcfce7;--accent-dark:#14532d;--accent-soft:#f0fdf4}
+
+[data-font="tech"]{--font-display:'JetBrains Mono',monospace}
+[data-font="moderne"]{--font-display:'Poppins',sans-serif}
+[data-font="elegant"]{--font-display:'Merriweather',serif}
+[data-font="corporate"]{--font-display:'Source Serif 4',serif}
+[data-font="grotesk"]{--font-display:'Space Grotesk',sans-serif}
+
+[data-theme="dark"]{
+  --bg:#0b1120;--bg2:#111827;--bg3:#1f2937;--surface:#111827;--border:#1f2937;--border2:#374151;
+  --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+  --shadow-xl:0 25px 50px -12px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--font-body);border:none;outline:none}
+input,textarea,select{font-family:var(--font-body);outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+.hidden{display:none!important}.w-full{width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:flex;flex-direction:column;min-height:100vh}
+
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;transition:var(--transition)}
+[data-theme="dark"] .navbar{background:rgba(11,17,32,.88)}
+.navbar-brand{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;font-family:var(--font-display)}
+.logo-icon{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:-.04em}
+.navbar-links{display:flex;align-items:center;gap:4px}
+.navbar-links a{padding:6px 14px;border-radius:var(--radius-sm);font-size:.9rem;font-weight:500;color:var(--text2);transition:var(--transition)}
+.navbar-links a:hover{background:var(--bg3);color:var(--text)}
+.navbar-actions{display:flex;align-items:center;gap:8px}
+
+/* ── HERO ── */
+.hero{background:var(--bg);padding:96px 40px 72px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,var(--accent-soft) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent);padding:6px 14px;border-radius:99px;font-size:.8rem;font-weight:600;margin-bottom:24px;border:1px solid var(--accent-light);animation:fadeInDown .6s ease}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.4rem);font-weight:700;line-height:1.08;max-width:820px;margin:0 auto 24px;letter-spacing:-.02em;animation:fadeInUp .7s ease .1s both}
+.hero h1 span{color:var(--accent);font-style:italic}
+.hero p{font-size:1.15rem;color:var(--text2);max-width:560px;margin:0 auto 40px;animation:fadeInUp .7s ease .2s both}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeInUp .7s ease .3s both}
+.hero-mini-cv{margin:56px auto 0;max-width:520px;background:#fff;border-radius:14px;box-shadow:var(--shadow-xl);padding:26px;display:grid;grid-template-columns:140px 1fr;gap:18px;text-align:left;animation:fadeInUp .8s ease .4s both;border:1px solid var(--border)}
+.hero-mini-cv .col1{background:var(--accent);border-radius:8px;padding:14px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.hero-mini-cv .dot{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.3)}
+.hero-mini-cv .bar{height:5px;border-radius:99px;width:100%}
+.hero-mini-cv .typed{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);min-height:18px}
+
+/* ── STATS ── */
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 40px;display:flex;justify-content:center;gap:64px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-item .num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent);display:block}
+.stat-item .label{font-size:.85rem;color:var(--text2)}
+
+/* ── SECTIONS ── */
+.section{padding:80px 40px}
+.section-header{text-align:center;margin-bottom:56px}
+.section-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:600;margin-bottom:12px;border:1px solid var(--accent-light)}
+.section-header h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px}
+.section-header p{font-size:1.05rem;color:var(--text2);max-width:560px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:var(--transition)}
+.feature-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--accent-light)}
+.feature-icon{width:48px;height:48px;background:var(--accent-soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:16px}
+.feature-card h3{font-weight:600;font-size:1rem;margin-bottom:8px}
+.feature-card p{font-size:.875rem;color:var(--text2);line-height:1.6}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.template-preview{border:2px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:var(--transition);background:var(--surface)}
+.template-preview:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.template-thumb{height:220px;display:flex;flex-direction:column;padding:16px;overflow:hidden}
+.template-name{padding:12px 16px;background:var(--bg2);font-size:.85rem;font-weight:600;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.template-badge{font-size:.65rem;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:99px;font-weight:600}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.testimonial-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px}
+.testimonial-stars{color:#f59e0b;font-size:1rem;margin-bottom:12px}
+.testimonial-text{font-size:.9rem;color:var(--text2);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem}
+.author-name{font-weight:600;font-size:.9rem}
+.author-role{font-size:.8rem;color:var(--text2)}
+.faq-list{max-width:700px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.faq-question{width:100%;background:var(--surface);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:.95rem;cursor:pointer;transition:var(--transition);text-align:left;color:var(--text)}
+.faq-question:hover{background:var(--bg2)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease;background:var(--bg2)}
+.faq-answer.open{max-height:300px}
+.faq-answer p{padding:0 24px 20px;font-size:.9rem;color:var(--text2);line-height:1.7}
+.cta-section{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);padding:80px 40px;text-align:center;color:#fff}
+.cta-section h2{font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin-bottom:16px}
+.cta-section p{font-size:1.1rem;opacity:.85;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 40px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1100px;margin:0 auto 40px}
+.footer-brand p{font-size:.875rem;color:var(--text2);margin-top:12px;max-width:280px;line-height:1.6}
+.footer-col h4{font-weight:600;font-size:.9rem;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:.875rem;color:var(--text2);transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text3);max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:8px}
+.privacy-badge{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#16a34a;padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:600}
+[data-theme="dark"] .privacy-badge{background:#14532d;color:#4ade80}
+
+/* ── APP HEADER ── */
+.app-header{position:fixed;top:0;left:0;right:0;height:56px;z-index:200;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px}
+.app-header-left,.app-header-right{display:flex;align-items:center;gap:6px}
+.app-header-center{flex:1;display:flex;justify-content:center;min-width:0}
+.app-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;font-family:var(--font-display)}
+.profile-switcher{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px;cursor:pointer;transition:var(--transition);min-width:180px;max-width:280px}
+.profile-switcher:hover{border-color:var(--accent)}
+.profile-name{font-size:.85rem;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-indicator{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--text3);padding:4px 10px;border-radius:99px;transition:var(--transition);white-space:nowrap}
+.save-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);transition:var(--transition)}
+.save-indicator.saved .save-dot{background:#22c55e;animation:pulse 2s ease infinite}
+.save-indicator.saved{color:#22c55e}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:56px;left:0;bottom:0;width:var(--sidebar-w);z-index:100;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s ease}
+.sidebar-tabs{display:flex;border-bottom:1px solid var(--border);padding:8px;gap:4px}
+.sidebar-tab{flex:1;padding:7px 2px;border-radius:var(--radius-sm);font-size:.72rem;font-weight:500;color:var(--text2);background:transparent;transition:var(--transition);display:flex;flex-direction:column;align-items:center;gap:3px}
+.sidebar-tab.active{background:var(--accent);color:#fff}
+.sidebar-tab:hover:not(.active){background:var(--bg2);color:var(--text)}
+.sidebar-tab i{width:15px;height:15px}
+.sidebar-content{flex:1;overflow-y:auto;padding:14px}
+.sidebar-panel{display:none}
+.sidebar-panel.active{display:block}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:13px}
+.form-label{display:block;font-size:.7rem;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.form-control{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:9px 12px;font-size:.875rem;transition:var(--transition);resize:vertical}
+.form-control:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px var(--accent-soft)}
+.form-control::placeholder{color:var(--text3)}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{accent-color:var(--accent)}
+.char-hint{font-size:.68rem;color:var(--text3);text-align:right;margin-top:2px}
+
+/* ── SIDEBAR SECTIONS ── */
+.sidebar-section{margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.sidebar-section-header{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;transition:var(--transition);background:var(--bg2);gap:8px}
+.sidebar-section-header:hover{background:var(--bg3)}
+.sidebar-section-title{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;flex:1;min-width:0}
+.sidebar-section-body{padding:14px;border-top:1px solid var(--border)}
+.sidebar-section-body.collapsed{display:none}
+.section-controls{display:flex;align-items:center;gap:2px}
+.mini-toggle{width:30px;height:17px;background:var(--border2);border-radius:99px;position:relative;cursor:pointer;transition:var(--transition);flex-shrink:0}
+.mini-toggle::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:var(--transition)}
+.mini-toggle.on{background:var(--accent)}
+.mini-toggle.on::after{left:15px}
+
+/* ── DYNAMIC ITEMS ── */
+.dynamic-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-bottom:10px;transition:var(--transition)}
+.dynamic-item:hover{border-color:var(--border2)}
+.dynamic-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:6px}
+.dynamic-item-title{font-size:.8rem;font-weight:600;color:var(--text2);flex:1}
+.photo-upload-area{border:2px dashed var(--border2);border-radius:var(--radius);padding:22px;text-align:center;cursor:pointer;transition:var(--transition)}
+.photo-upload-area:hover{border-color:var(--accent);background:var(--accent-soft)}
+.color-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.color-swatch{width:27px;height:27px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--transition);flex-shrink:0;position:relative}
+.color-swatch.active{border-color:var(--text);transform:scale(1.15)}
+.color-swatch:hover{transform:scale(1.1)}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px;gap:3px}
+.seg button{flex:1;padding:6px 4px;border-radius:6px;font-size:.74rem;background:transparent;color:var(--text2);transition:var(--transition);font-weight:500}
+.seg button.active{background:var(--accent);color:#fff}
+
+/* ── MAIN AREA ── */
+.main-area{position:fixed;top:56px;left:var(--sidebar-w);right:0;bottom:0;background:var(--bg2);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:28px}
+.preview-toolbar{width:100%;max-width:var(--preview-max);display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:10px}
+.page-budget{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--text2)}
+.budget-bar{width:90px;height:5px;background:var(--border2);border-radius:99px;overflow:hidden}
+.budget-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease,background .3s ease}
+.zoom-controls{display:flex;align-items:center;gap:4px}
+.zoom-value{font-size:.8rem;color:var(--text2);width:40px;text-align:center}
+.completeness-pill{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:99px;font-size:.74rem;cursor:pointer;transition:var(--transition)}
+.completeness-pill:hover{border-color:var(--accent)}
+.completeness-ring{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.55rem;font-weight:700;color:#fff;background:conic-gradient(var(--accent) calc(var(--cpct,0)*1%),var(--border2) 0)}
+.completeness-ring span{width:15px;height:15px;background:var(--surface);border-radius:50%;display:grid;place-items:center;color:var(--text);font-size:.5rem}
+.cv-wrapper{width:100%;max-width:var(--preview-max);position:relative}
+.cv-document{width:100%;background:#fff;color:#1a1a2e;box-shadow:var(--shadow-xl);border-radius:4px;position:relative;overflow:visible;transform-origin:top center;transition:transform .2s ease;min-height:1123px;font-size:calc(.95rem*var(--cv-font-scale));line-height:var(--cv-line)}
+.page-break-line{position:absolute;left:-20px;right:-20px;height:0;border-top:2px dashed rgba(59,130,246,.4);pointer-events:none;z-index:10;top:1123px}
+.page-break-label{position:absolute;left:-12px;top:-22px;font-size:.62rem;color:rgba(59,130,246,.7);white-space:nowrap;background:var(--bg2);padding:2px 6px;border-radius:4px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-sm);font-size:.875rem;font-weight:500;cursor:pointer;transition:var(--transition);white-space:nowrap;border:none}
+.btn-sm{padding:6px 12px;font-size:.8rem}
+.btn-xs{padding:4px 9px;font-size:.72rem}
+.btn-lg{padding:13px 28px;font-size:1rem}
+.btn-xl{padding:16px 36px;font-size:1.05rem;border-radius:var(--radius)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-secondary{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--bg3);border-color:var(--border2)}
+.btn-ghost{background:transparent;color:var(--text2)}
+.btn-ghost:hover{background:var(--bg2);color:var(--text)}
+.btn-danger{background:#fee2e2;color:#dc2626}
+.btn-danger:hover{background:#fecaca}
+.btn-white{background:#fff;color:#0f172a}
+.btn-white:hover{background:#f8fafc}
+.btn i{width:15px;height:15px;flex-shrink:0}
+.btn-icon{padding:8px;border-radius:var(--radius-sm);background:transparent;color:var(--text2);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:var(--transition)}
+.btn-icon:hover{background:var(--bg2);color:var(--text)}
+.btn-icon.sm{padding:5px}
+.btn-icon i{width:16px;height:16px}
+.btn-icon.sm i{width:13px;height:13px}
+
+/* ── MODALS ── */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);max-width:560px;width:100%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:scale(.96);transition:transform .2s ease}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-lg{max-width:780px}
+.modal-header{padding:22px 28px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.modal-title{font-size:1.1rem;font-weight:700;font-family:var(--font-display)}
+.modal-body{padding:22px 28px;overflow-y:auto;flex:1}
+.modal-footer{padding:14px 28px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── COMMAND PALETTE ── */
+.command-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding-top:15vh;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.command-overlay.open{opacity:1;pointer-events:all}
+.command-box{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);width:100%;max-width:560px;overflow:hidden;transform:scale(.97) translateY(-8px);transition:transform .15s ease}
+.command-overlay.open .command-box{transform:scale(1) translateY(0)}
+.command-input-wrap{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.command-input{flex:1;background:transparent;border:none;font-size:1rem;color:var(--text);outline:none}
+.command-input::placeholder{color:var(--text3)}
+.command-list{max-height:380px;overflow-y:auto;padding:8px}
+.command-group-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:8px 12px 4px}
+.command-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font-size:.875rem}
+.command-item:hover,.command-item.selected{background:var(--bg2)}
+.command-item-kbd{font-size:.7rem;color:var(--text3);background:var(--bg3);padding:2px 6px;border-radius:4px}
+.command-footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:16px}
+.command-footer span{font-size:.7rem;color:var(--text3);display:flex;align-items:center;gap:5px}
+.command-footer kbd{background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:.68rem}
+
+/* ── AI ── */
+.ai-chat{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.ai-message{padding:12px 16px;border-radius:var(--radius);font-size:.86rem;line-height:1.6;max-width:88%;animation:fadeInUp .3s ease;white-space:pre-wrap}
+.ai-message.assistant{background:var(--bg2);color:var(--text);align-self:flex-start;border:1px solid var(--border)}
+.ai-message.user{background:var(--accent);color:#fff;align-self:flex-end}
+.ai-message .ai-apply{display:inline-flex;margin-top:8px}
+.ai-typing{display:flex;gap:4px;padding:12px 16px;background:var(--bg2);border-radius:var(--radius);align-self:flex-start}
+.ai-typing span{width:6px;height:6px;background:var(--text3);border-radius:50%;animation:bounce .6s ease infinite}
+.ai-typing span:nth-child(2){animation-delay:.15s}
+.ai-typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.coach-card{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;background:var(--bg2)}
+.coach-card.ok{border-left-color:#22c55e}
+.coach-card.warn{border-left-color:#f59e0b}
+.coach-card.bad{border-left-color:#ef4444}
+.coach-card h5{font-size:.82rem;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.coach-card p{font-size:.78rem;color:var(--text2);line-height:1.5}
+.coach-score{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg2);border-radius:var(--radius);margin-bottom:14px;border:1px solid var(--border)}
+.coach-score .big{font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:var(--accent)}
+.suggestion-chip{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-light);padding:4px 11px;border-radius:99px;font-size:.74rem;font-weight:500;cursor:pointer;transition:var(--transition);margin:2px}
+.suggestion-chip:hover{background:var(--accent-light)}
+.suggestion-chip.on{background:#dcfce7;color:#16a34a;border-color:#bbf7d0;cursor:default}
+.coach-ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--accent)) calc(var(--p,0)*1%),var(--border) 0);flex-shrink:0}
+.coach-ring span{width:36px;height:36px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--text)}
+.coach-item{display:flex;align-items:flex-start;gap:8px;font-size:.76rem;line-height:1.5;color:var(--text2);padding:6px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);margin-bottom:5px}
+.coach-item .coach-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;background:var(--text3)}
+.coach-item.ok .coach-dot{background:#22c55e}
+.coach-item.warn .coach-dot{background:#f59e0b}
+.coach-item.bad .coach-dot{background:#ef4444}
+
+/* ── NOTIFS ── */
+.notif-container{position:fixed;top:70px;right:16px;z-index:3000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.notif{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow-lg);display:flex;align-items:flex-start;gap:10px;font-size:.86rem;min-width:260px;max-width:360px;animation:slideIn .25s ease;pointer-events:all;color:var(--text)}
+.notif.success{border-left:3px solid #22c55e}
+.notif.error{border-left:3px solid #ef4444}
+.notif.info{border-left:3px solid var(--accent)}
+.notif.warning{border-left:3px solid #f59e0b}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOut{to{transform:translateX(110%);opacity:0}}
+
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:12px;transition:var(--transition);margin-bottom:8px}
+.profile-card:hover{border-color:var(--accent-light);box-shadow:var(--shadow-sm)}
+.profile-card.active{border-color:var(--accent);background:var(--accent-soft)}
+.profile-card-icon{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile-card-info{flex:1;cursor:pointer;min-width:0}
+.profile-card-name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-card-meta{font-size:.76rem;color:var(--text2)}
+.anon-blur{filter:blur(6px)!important;user-select:none!important;pointer-events:none!important}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+[data-tooltip]{position:relative}
+[data-tooltip]:hover::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;font-size:.7rem;white-space:nowrap;padding:4px 8px;border-radius:5px;pointer-events:none;z-index:1000}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:600}
+.badge-green{background:#dcfce7;color:#16a34a}
+.badge-red{background:#fee2e2;color:#dc2626}
+.badge-yellow{background:#fef3c7;color:#d97706}
+.ats-gauge{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:conic-gradient(var(--accent) calc(var(--ats,0)*1%),var(--border) 0)}
+.ats-gauge>div{width:104px;height:104px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-display);font-size:1.8rem;font-weight:700}
+@media(max-width:1024px){:root{--sidebar-w:310px}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);z-index:150}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .main-area{left:0!important}
+  .hero{padding:60px 24px 50px}
+  .stats-bar{gap:32px;padding:24px}
+  .section{padding:56px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .navbar{padding:0 20px}
+  .navbar-links{display:none}
+  .hero-mini-cv{grid-template-columns:90px 1fr}
+}
+@media print{
+  body *{visibility:hidden}
+  #cvDocument,#cvDocument *{visibility:visible}
+  #cvDocument{position:absolute;left:0;top:0;width:210mm;box-shadow:none;transform:none!important;border-radius:0}
+}
+
+/* ════════════════════════════════════════════════════════════
+   THÈMES DU DOCUMENT CV — 8 modèles complets
+   ════════════════════════════════════════════════════════════ */
+.cv-document .cv-name{font-family:var(--font-display)}
+.cv-document p{margin:0}
+.cv-document .cv-section-block{margin-bottom:var(--cv-gap)}
+
+/* ── 1. MODERNE (colonne latérale colorée) ── */
+.theme-moderne{display:grid;grid-template-columns:230px 1fr;padding:0!important}
+.theme-moderne .cv-sidebar-col{background:var(--accent);color:#fff;padding:calc(var(--cv-padding)*.9) 20px}
+.theme-moderne .cv-main-col{padding:var(--cv-padding) 28px}
+.theme-moderne .cv-name{font-size:1.55em;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.2;text-align:center}
+.theme-moderne .cv-title{font-size:.85em;opacity:.85;margin-bottom:18px;color:#fff;text-align:center}
+.theme-moderne .cv-photo-wrap{overflow:hidden;margin:0 auto 18px;border:3px solid rgba(255,255,255,.4)}
+.theme-moderne .cv-stitle-side{font-size:.68em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:18px 0 9px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:5px;color:#fff}
+.theme-moderne .cv-contact-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:7px;font-size:.76em;color:#fff;word-break:break-word}
+.theme-moderne .cv-skill-bar{margin-bottom:8px}
+.theme-moderne .cv-skill-name{font-size:.78em;margin-bottom:3px;color:#fff;display:flex;justify-content:space-between}
+.theme-moderne .cv-skill-track{height:4px;background:rgba(255,255,255,.25);border-radius:99px}
+.theme-moderne .cv-skill-fill{height:100%;background:#fff;border-radius:99px}
+.theme-moderne .cv-lang-item{display:flex;justify-content:space-between;font-size:.78em;margin-bottom:6px;color:#fff}
+.theme-moderne .cv-cert-item{font-size:.76em;margin-bottom:5px;display:flex;gap:5px;color:#fff}
+.theme-moderne .cv-cert-item::before{content:'✓';font-weight:700}
+.theme-moderne .cv-interest-tag{font-size:.74em;background:rgba(255,255,255,.18);padding:2px 9px;border-radius:99px;color:#fff;display:inline-block;margin:2px}
+.theme-moderne .cv-stitle{font-size:.7em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.theme-moderne .cv-stitle::after{content:'';flex:1;height:1px;background:var(--accent-light)}
+.theme-moderne .cv-exp-item{margin-bottom:14px;position:relative;padding-left:13px}
+.theme-moderne .cv-exp-item::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.theme-moderne .cv-exp-title{font-weight:700;font-size:.94em}
+.theme-moderne .cv-exp-company{font-size:.86em;color:var(--accent);font-weight:500}
+.theme-moderne .cv-exp-date{font-size:.74em;color:#64748b;margin-bottom:4px}
+.theme-moderne .cv-exp-desc{font-size:.82em;color:#374151}
+.theme-moderne .cv-edu-degree{font-weight:600;font-size:.88em}
+.theme-moderne .cv-edu-school{font-size:.82em;color:var(--accent)}
+.theme-moderne .cv-edu-date{font-size:.74em;color:#64748b}
+.theme-moderne .cv-edu-item{margin-bottom:11px}
+.theme-moderne .cv-summary{font-size:.85em;color:#374151}
+.theme-moderne .cv-project-item{margin-bottom:11px;padding:10px;background:#f8fafc;border-radius:6px;border-left:3px solid var(--accent)}
+.theme-moderne .cv-project-name{font-weight:600;font-size:.85em}
+.theme-moderne .cv-project-desc{font-size:.78em;color:#374151;margin-top:2px}
+.theme-moderne .cv-tech-tag{font-size:.68em;background:var(--accent-light);color:var(--accent-dark);padding:1px 7px;border-radius:99px;font-weight:500;display:inline-block;margin:2px 2px 0 0}
+.theme-moderne .cv-ref-item{font-size:.78em;margin-bottom:8px;color:#374151}
+.theme-moderne .cv-ref-name{font-weight:600}
+
+/* ── 2. MINIMALISTE ── */
+.theme-minimaliste{padding:calc(var(--cv-padding)*1.15)}
+.theme-minimaliste .cv-name{font-size:2.1em;font-weight:700;letter-spacing:-.03em;color:#0f172a;line-height:1.1}
+.theme-minimaliste .cv-title{font-size:.95em;color:var(--accent);margin-top:4px;font-weight:500}
+.theme-minimaliste .cv-contact-item{font-size:.78em;color:#64748b;display:inline-flex;gap:5px;margin-right:14px}
+.theme-minimaliste .cv-stitle{font-size:.68em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#94a3b8;margin:0 0 12px}
+.theme-minimaliste .cv-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:32px}
+.theme-minimaliste hr{margin:14px 0 18px;border:none;border-top:2px solid #0f172a}
+.theme-minimaliste .cv-exp-item{margin-bottom:16px}
+.theme-minimaliste .cv-exp-title{font-weight:700;font-size:.98em}
+.theme-minimaliste .cv-exp-company{font-size:.86em;color:#334155}
+.theme-minimaliste .cv-exp-date{font-size:.76em;color:#94a3b8}
+.theme-minimaliste .cv-exp-desc{font-size:.84em;color:#374151;margin-top:4px}
+.theme-minimaliste .cv-skill-bar{margin-bottom:8px}
+.theme-minimaliste .cv-skill-name{font-size:.82em;font-weight:500;margin-bottom:3px;display:flex;justify-content:space-between;color:#0f172a}
+.theme-minimaliste .cv-skill-track{height:3px;background:#e2e8f0;border-radius:99px}
+.theme-minimaliste .cv-skill-fill{height:100%;background:#0f172a;border-radius:99px}
+.theme-minimaliste .cv-photo-wrap{overflow:hidden;flex-shrink:0}
+.theme-minimaliste .cv-summary{font-size:.875em;color:#374151;margin-bottom:6px}
+.theme-minimaliste .cv-edu-item{margin-bottom:12px}
+.theme-minimaliste .cv-edu-degree{font-weight:600;font-size:.86em}
+.theme-minimaliste .cv-edu-school{font-size:.8em;color:#475569}
+.theme-minimaliste .cv-edu-date{font-size:.76em;color:#94a3b8}
+.theme-minimaliste .cv-lang-item{display:flex;justify-content:space-between;font-size:.82em;margin-bottom:7px;color:#0f172a}
+.theme-minimaliste .cv-cert-item{font-size:.8em;margin-bottom:5px;color:#374151}
+.theme-minimaliste .cv-project-item{margin-bottom:12px}
+.theme-minimaliste .cv-project-name{font-weight:600;font-size:.86em}
+.theme-minimaliste .cv-project-desc{font-size:.8em;color:#374151}
+.theme-minimaliste .cv-tech-tag{font-size:.7em;border:1px solid #cbd5e1;padding:1px 8px;border-radius:3px;display:inline-block;margin:3px 3px 0 0;color:#334155}
+.theme-minimaliste .cv-interest-tag{font-size:.76em;border:1px solid #cbd5e1;padding:2px 9px;border-radius:3px;display:inline-block;margin:2px;color:#334155}
+.theme-minimaliste .cv-ref-item{font-size:.8em;margin-bottom:8px;color:#374151}
+.theme-minimaliste .cv-ref-name{font-weight:600}
+
+/* ── 3. CORPORATE (bandeau sombre) ── */
+.theme-corporate{padding:0!important}
+.theme-corporate .cv-top-bar{background:#1e293b;color:#fff;padding:calc(var(--cv-padding)*.85) var(--cv-padding);display:flex;align-items:center;gap:22px}
+.theme-corporate .cv-name{font-size:1.8em;color:#fff;line-height:1.15}
+.theme-corporate .cv-title{font-size:.9em;color:var(--accent-light);margin-top:3px}
+.theme-corporate .cv-contact-row{background:#0f172a;padding:10px var(--cv-padding);display:flex;flex-wrap:wrap;gap:6px 18px}
+.theme-corporate .cv-contact-item{font-size:.74em;color:#cbd5e1}
+.theme-corporate .cv-body{padding:calc(var(--cv-padding)*.8) var(--cv-padding)}
+.theme-corporate .cv-stitle{font-size:.82em;font-weight:700;border-left:4px solid var(--accent);padding-left:10px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;color:#1e293b}
+.theme-corporate .cv-photo-wrap{overflow:hidden;flex-shrink:0;border:3px solid rgba(255,255,255,.25)}
+.theme-corporate .cv-exp-item{margin-bottom:14px;display:grid;grid-template-columns:110px 1fr;gap:14px}
+.theme-corporate .cv-exp-date{font-size:.74em;color:#64748b;padding-top:2px}
+.theme-corporate .cv-exp-title{font-weight:700;font-size:.92em}
+.theme-corporate .cv-exp-company{font-size:.84em;color:var(--accent);font-weight:600}
+.theme-corporate .cv-exp-desc{font-size:.82em;color:#374151;margin-top:3px}
+.theme-corporate .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.theme-corporate .cv-skill-bar{margin-bottom:7px}
+.theme-corporate .cv-skill-name{font-size:.8em;display:flex;justify-content:space-between;margin-bottom:3px}
+.theme-corporate .cv-skill-track{height:5px;background:#e2e8f0;border-radius:2px}
+.theme-corporate .cv-skill-fill{height:100%;background:var(--accent);border-radius:2px}
+.theme-corporate .cv-edu-item{margin-bottom:10px}
+.theme-corporate .cv-edu-degree{font-weight:600;font-size:.86em}
+.theme-corporate .cv-edu-school{font-size:.8em;color:#475569}
+.theme-corporate .cv-edu-date{font-size:.74em;color:#94a3b8}
+.theme-corporate .cv-summary{font-size:.86em;color:#374151}
+.theme-corporate .cv-lang-item{display:flex;justify-content:space-between;font-size:.8em;margin-bottom:6px}
+.theme-corporate .cv-cert-item{font-size:.8em;margin-bottom:4px;color:#374151}
+.theme-corporate .cv-cert-item::before{content:'■ ';color:var(--accent);font-size:.7em}
+.theme-corporate .cv-project-item{margin-bottom:10px}
+.theme-corporate .cv-project-name{font-weight:600;font-size:.84em}
+.theme-corporate .cv-project-desc{font-size:.78em;color:#374151}
+.theme-corporate .cv-tech-tag{font-size:.68em;background:#f1f5f9;border:1px solid #e2e8f0;padding:1px 7px;border-radius:3px;display:inline-block;margin:2px 2px 0 0}
+.theme-corporate .cv-interest-tag{font-size:.76em;background:#f1f5f9;padding:2px 9px;border-radius:3px;display:inline-block;margin:2px}
+.theme-corporate .cv-ref-item{font-size:.78em;margin-bottom:7px}
+.theme-corporate .cv-ref-name{font-weight:600}
+
+/* ── 4. PREMIUM (ligne dégradée + serif) ── */
+.theme-premium{padding:calc(var(--cv-padding)*1.1)}
+.theme-premium .cv-topline{height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:99px;margin-bottom:24px}
+.theme-premium .cv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:6px}
+.theme-premium .cv-name{font-size:2.2em;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.theme-premium .cv-title{font-size:1em;color:var(--accent);font-weight:600;margin-top:5px;font-style:italic}
+.theme-premium .cv-contact-item{font-size:.78em;color:#475569;display:inline-block;margin-right:14px}
+.theme-premium .cv-photo-wrap{overflow:hidden;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.theme-premium .cv-stitle{font-family:var(--font-display);font-size:1.02em;font-weight:700;border-bottom:1.5px solid var(--accent);padding-bottom:5px;margin:0 0 13px;color:#0f172a}
+.theme-premium .cv-summary{font-size:.88em;color:#374151;font-style:italic;border-left:3px solid var(--accent-light);padding-left:14px}
+.theme-premium .cv-exp-item{margin-bottom:15px}
+.theme-premium .cv-exp-head{display:flex;justify-content:space-between;align-items:baseline}
+.theme-premium .cv-exp-title{font-weight:700;font-size:.95em}
+.theme-premium .cv-exp-date{font-size:.74em;color:#94a3b8;white-space:nowrap}
+.theme-premium .cv-exp-company{font-size:.85em;color:var(--accent);font-weight:600}
+.theme-premium .cv-exp-desc{font-size:.83em;color:#374151;margin-top:3px}
+.theme-premium .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.theme-premium .cv-skill-bar{margin-bottom:7px}
+.theme-premium .cv-skill-name{font-size:.8em;display:flex;justify-content:space-between;margin-bottom:3px}
+.theme-premium .cv-skill-track{height:4px;background:#e2e8f0;border-radius:99px}
+.theme-premium .cv-skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:99px}
+.theme-premium .cv-edu-item{margin-bottom:11px}
+.theme-premium .cv-edu-degree{font-weight:600;font-size:.87em}
+.theme-premium .cv-edu-school{font-size:.8em;color:#475569}
+.theme-premium .cv-edu-date{font-size:.74em;color:#94a3b8}
+.theme-premium .cv-lang-item{display:flex;justify-content:space-between;font-size:.82em;margin-bottom:6px}
+.theme-premium .cv-cert-item{font-size:.8em;margin-bottom:4px}
+.theme-premium .cv-cert-item::before{content:'❖ ';color:var(--accent);font-size:.78em}
+.theme-premium .cv-project-item{margin-bottom:11px}
+.theme-premium .cv-project-name{font-weight:600;font-size:.86em}
+.theme-premium .cv-project-desc{font-size:.8em;color:#374151}
+.theme-premium .cv-tech-tag{font-size:.68em;background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--accent-light);padding:1px 8px;border-radius:99px;display:inline-block;margin:2px 2px 0 0}
+.theme-premium .cv-interest-tag{font-size:.76em;background:var(--accent-soft);color:var(--accent-dark);padding:2px 10px;border-radius:99px;display:inline-block;margin:2px}
+.theme-premium .cv-ref-item{font-size:.8em;margin-bottom:7px}
+.theme-premium .cv-ref-name{font-weight:600}
+
+/* ── 5. TECH (terminal dev) ── */
+.theme-tech{background:#0d1424!important;color:#e2e8f0;padding:var(--cv-padding);font-family:var(--font-mono)}
+.theme-tech .cv-name{font-family:var(--font-mono);color:#38bdf8;font-size:1.7em;font-weight:700}
+.theme-tech .cv-name::before{content:'~/ ';color:#34d399;font-size:.7em}
+.theme-tech .cv-title{color:#94a3b8;font-size:.86em;margin:4px 0 14px}
+.theme-tech .cv-title::before{content:'> '}
+.theme-tech .cv-contact-item{font-size:.72em;color:#7dd3fc;display:inline-block;margin-right:14px}
+.theme-tech .cv-stitle{color:#34d399;font-size:.82em;margin:0 0 11px;font-weight:600}
+.theme-tech .cv-stitle::before{content:'## '}
+.theme-tech .cv-summary{font-size:.8em;color:#cbd5e1;border-left:2px solid #38bdf8;padding-left:12px}
+.theme-tech .cv-exp-item{margin-bottom:13px}
+.theme-tech .cv-exp-title{color:#f1f5f9;font-weight:600;font-size:.88em}
+.theme-tech .cv-exp-company{color:#38bdf8;font-size:.8em}
+.theme-tech .cv-exp-date{color:#475569;font-size:.7em}
+.theme-tech .cv-exp-desc{font-size:.76em;color:#94a3b8;margin-top:3px}
+.theme-tech .cv-photo-wrap{overflow:hidden;border:2px solid #38bdf8;float:right;margin-left:14px}
+.theme-tech .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.theme-tech .cv-skill-bar{margin-bottom:6px}
+.theme-tech .cv-skill-name{font-size:.74em;color:#e2e8f0;display:flex;justify-content:space-between;margin-bottom:2px}
+.theme-tech .cv-skill-track{height:7px;background:#1e293b;border-radius:2px;position:relative}
+.theme-tech .cv-skill-fill{height:100%;background:repeating-linear-gradient(90deg,#38bdf8 0 6px,#0ea5e9 6px 12px);border-radius:2px}
+.theme-tech .cv-edu-item{margin-bottom:9px}
+.theme-tech .cv-edu-degree{font-size:.82em;color:#f1f5f9;font-weight:600}
+.theme-tech .cv-edu-school{font-size:.74em;color:#38bdf8}
+.theme-tech .cv-edu-date{font-size:.7em;color:#475569}
+.theme-tech .cv-lang-item{display:flex;justify-content:space-between;font-size:.76em;margin-bottom:5px;color:#cbd5e1}
+.theme-tech .cv-cert-item{font-size:.74em;margin-bottom:4px;color:#cbd5e1}
+.theme-tech .cv-cert-item::before{content:'[x] ';color:#34d399}
+.theme-tech .cv-project-item{margin-bottom:11px;background:#111a2e;border:1px solid #1e293b;border-radius:5px;padding:9px 11px}
+.theme-tech .cv-project-name{font-size:.8em;color:#7dd3fc;font-weight:600}
+.theme-tech .cv-project-name::before{content:'⌥ '}
+.theme-tech .cv-project-desc{font-size:.72em;color:#94a3b8}
+.theme-tech .cv-tech-tag{font-size:.64em;border:1px solid #38bdf8;color:#38bdf8;padding:1px 6px;border-radius:3px;display:inline-block;margin:3px 3px 0 0}
+.theme-tech .cv-interest-tag{font-size:.72em;color:#34d399;display:inline-block;margin:2px 8px 2px 0}
+.theme-tech .cv-interest-tag::before{content:'# '}
+.theme-tech .cv-ref-item{font-size:.74em;margin-bottom:6px;color:#cbd5e1}
+.theme-tech .cv-ref-name{color:#f1f5f9;font-weight:600}
+
+/* ── 6. ÉTUDIANT (frais, arrondi) ── */
+.theme-etudiant{padding:var(--cv-padding)}
+.theme-etudiant .cv-head{display:flex;align-items:center;gap:20px;background:var(--accent-soft);border:1.5px solid var(--accent-light);border-radius:16px;padding:22px;margin-bottom:20px}
+.theme-etudiant .cv-name{font-size:1.7em;font-weight:700;color:#0f172a;line-height:1.15}
+.theme-etudiant .cv-title{font-size:.9em;color:var(--accent);font-weight:600;margin-top:3px}
+.theme-etudiant .cv-contact-item{font-size:.74em;color:#475569;display:inline-block;margin:4px 12px 0 0}
+.theme-etudiant .cv-photo-wrap{overflow:hidden;flex-shrink:0;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.theme-etudiant .cv-stitle{font-size:.85em;font-weight:700;color:#0f172a;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.theme-etudiant .cv-stitle::before{content:'';width:9px;height:9px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.theme-etudiant .cv-summary{font-size:.85em;color:#374151}
+.theme-etudiant .cv-exp-item,.theme-etudiant .cv-edu-item{margin-bottom:13px;padding-left:16px;border-left:2.5px solid var(--accent-light)}
+.theme-etudiant .cv-exp-title,.theme-etudiant .cv-edu-degree{font-weight:700;font-size:.9em}
+.theme-etudiant .cv-exp-company,.theme-etudiant .cv-edu-school{font-size:.82em;color:var(--accent);font-weight:500}
+.theme-etudiant .cv-exp-date,.theme-etudiant .cv-edu-date{font-size:.73em;color:#94a3b8}
+.theme-etudiant .cv-exp-desc{font-size:.8em;color:#374151;margin-top:3px}
+.theme-etudiant .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.theme-etudiant .cv-skill-bar{margin-bottom:7px}
+.theme-etudiant .cv-skill-name{font-size:.79em;display:flex;justify-content:space-between;margin-bottom:3px}
+.theme-etudiant .cv-skill-track{height:8px;background:var(--accent-soft);border-radius:99px}
+.theme-etudiant .cv-skill-fill{height:100%;background:var(--accent);border-radius:99px}
+.theme-etudiant .cv-lang-item{display:flex;justify-content:space-between;font-size:.8em;margin-bottom:6px}
+.theme-etudiant .cv-cert-item{font-size:.79em;margin-bottom:4px}
+.theme-etudiant .cv-cert-item::before{content:'🎓 ';font-size:.85em}
+.theme-etudiant .cv-project-item{margin-bottom:10px;background:#f8fafc;border-radius:10px;padding:10px 12px}
+.theme-etudiant .cv-project-name{font-weight:600;font-size:.84em}
+.theme-etudiant .cv-project-desc{font-size:.78em;color:#374151}
+.theme-etudiant .cv-tech-tag{font-size:.68em;background:var(--accent-light);color:var(--accent-dark);padding:1px 8px;border-radius:99px;display:inline-block;margin:2px 2px 0 0}
+.theme-etudiant .cv-interest-tag{font-size:.76em;background:var(--accent-soft);border:1px solid var(--accent-light);color:var(--accent-dark);padding:3px 11px;border-radius:99px;display:inline-block;margin:2px}
+.theme-etudiant .cv-ref-item{font-size:.79em;margin-bottom:7px}
+.theme-etudiant .cv-ref-name{font-weight:600}
+
+/* ── 7. CRÉATIF (header dégradé diagonal) ── */
+.theme-creatif{padding:0!important}
+.theme-creatif .cv-head{background:linear-gradient(120deg,var(--accent) 0%,var(--accent-dark) 60%,#312e81 100%);color:#fff;padding:calc(var(--cv-padding)*1.05) var(--cv-padding);clip-path:polygon(0 0,100% 0,100% 86%,0 100%);display:flex;align-items:center;gap:24px;margin-bottom:8px}
+.theme-creatif .cv-name{font-size:2em;font-weight:800;color:#fff;line-height:1.1}
+.theme-creatif .cv-title{font-size:.95em;opacity:.9;margin-top:4px;color:#fff}
+.theme-creatif .cv-contact-item{font-size:.74em;color:rgba(255,255,255,.92);display:inline-block;margin:6px 12px 0 0;background:rgba(255,255,255,.14);padding:2px 10px;border-radius:99px}
+.theme-creatif .cv-photo-wrap{overflow:hidden;flex-shrink:0;border:4px solid rgba(255,255,255,.5)}
+.theme-creatif .cv-body{padding:calc(var(--cv-padding)*.7) var(--cv-padding) var(--cv-padding)}
+.theme-creatif .cv-stitle{font-size:.95em;font-weight:800;margin:0 0 12px;background:linear-gradient(90deg,var(--accent),#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;letter-spacing:.05em}
+.theme-creatif .cv-summary{font-size:.87em;color:#374151}
+.theme-creatif .cv-exp-item{margin-bottom:14px;position:relative;padding-left:20px}
+.theme-creatif .cv-exp-item::before{content:'';position:absolute;left:0;top:4px;bottom:0;width:3px;border-radius:99px;background:linear-gradient(180deg,var(--accent),#7c3aed)}
+.theme-creatif .cv-exp-title{font-weight:700;font-size:.93em}
+.theme-creatif .cv-exp-company{font-size:.84em;color:var(--accent);font-weight:600}
+.theme-creatif .cv-exp-date{font-size:.73em;color:#94a3b8}
+.theme-creatif .cv-exp-desc{font-size:.81em;color:#374151;margin-top:3px}
+.theme-creatif .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.theme-creatif .cv-skill-bar{margin-bottom:7px}
+.theme-creatif .cv-skill-name{font-size:.79em;display:flex;justify-content:space-between;margin-bottom:3px}
+.theme-creatif .cv-skill-track{height:6px;background:#ede9fe;border-radius:99px}
+.theme-creatif .cv-skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);border-radius:99px}
+.theme-creatif .cv-edu-item{margin-bottom:11px}
+.theme-creatif .cv-edu-degree{font-weight:600;font-size:.86em}
+.theme-creatif .cv-edu-school{font-size:.8em;color:var(--accent)}
+.theme-creatif .cv-edu-date{font-size:.73em;color:#94a3b8}
+.theme-creatif .cv-lang-item{display:flex;justify-content:space-between;font-size:.8em;margin-bottom:6px}
+.theme-creatif .cv-cert-item{font-size:.79em;margin-bottom:4px}
+.theme-creatif .cv-cert-item::before{content:'★ ';color:#7c3aed}
+.theme-creatif .cv-project-item{margin-bottom:11px;border:1.5px solid #ede9fe;border-radius:10px;padding:10px 12px}
+.theme-creatif .cv-project-name{font-weight:700;font-size:.84em}
+.theme-creatif .cv-project-desc{font-size:.78em;color:#374151}
+.theme-creatif .cv-tech-tag{font-size:.66em;background:linear-gradient(90deg,var(--accent-light),#ede9fe);color:#4c1d95;padding:1px 8px;border-radius:99px;display:inline-block;margin:2px 2px 0 0}
+.theme-creatif .cv-interest-tag{font-size:.76em;border:1.5px solid #ddd6fe;color:#6d28d9;padding:2px 11px;border-radius:99px;display:inline-block;margin:2px}
+.theme-creatif .cv-ref-item{font-size:.79em;margin-bottom:7px}
+.theme-creatif .cv-ref-name{font-weight:600}
+
+/* ── 8. NOIR ÉLÉGANT (luxe sombre) ── */
+.theme-noir{background:#0a0a0a!important;color:#e5e5e5;padding:calc(var(--cv-padding)*1.15)}
+.theme-noir .cv-name{color:#fff;font-size:2.2em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.theme-noir .cv-title{color:var(--accent-light);font-size:.85em;letter-spacing:.3em;text-transform:uppercase;margin-top:8px}
+.theme-noir .cv-head{display:flex;justify-content:space-between;align-items:center;gap:22px;padding-bottom:20px;border-bottom:1px solid #2a2a2a;margin-bottom:4px}
+.theme-noir .cv-contact-item{font-size:.74em;color:#a3a3a3;display:inline-block;margin-right:16px}
+.theme-noir .cv-photo-wrap{overflow:hidden;flex-shrink:0;border:1px solid #404040;filter:grayscale(.4)}
+.theme-noir .cv-stitle{color:#fff;font-size:.78em;letter-spacing:.25em;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:12px;font-weight:500}
+.theme-noir .cv-stitle::after{content:'';flex:1;height:1px;background:#2a2a2a}
+.theme-noir .cv-summary{font-size:.86em;color:#d4d4d4;font-style:italic}
+.theme-noir .cv-exp-item{margin-bottom:15px}
+.theme-noir .cv-exp-title{color:#fff;font-weight:600;font-size:.92em}
+.theme-noir .cv-exp-company{font-size:.82em;color:var(--accent-light)}
+.theme-noir .cv-exp-date{font-size:.72em;color:#737373;letter-spacing:.08em}
+.theme-noir .cv-exp-desc{font-size:.8em;color:#a3a3a3;margin-top:3px}
+.theme-noir .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.theme-noir .cv-skill-bar{margin-bottom:7px}
+.theme-noir .cv-skill-name{font-size:.78em;color:#e5e5e5;display:flex;justify-content:space-between;margin-bottom:3px}
+.theme-noir .cv-skill-track{height:2px;background:#262626}
+.theme-noir .cv-skill-fill{height:100%;background:#fff}
+.theme-noir .cv-edu-item{margin-bottom:11px}
+.theme-noir .cv-edu-degree{color:#fff;font-weight:600;font-size:.86em}
+.theme-noir .cv-edu-school{font-size:.78em;color:#a3a3a3}
+.theme-noir .cv-edu-date{font-size:.72em;color:#737373}
+.theme-noir .cv-lang-item{display:flex;justify-content:space-between;font-size:.78em;margin-bottom:6px;color:#d4d4d4}
+.theme-noir .cv-cert-item{font-size:.78em;margin-bottom:4px;color:#d4d4d4}
+.theme-noir .cv-cert-item::before{content:'— '}
+.theme-noir .cv-project-item{margin-bottom:11px;border-left:1px solid #404040;padding-left:12px}
+.theme-noir .cv-project-name{color:#fff;font-weight:600;font-size:.84em}
+.theme-noir .cv-project-desc{font-size:.76em;color:#a3a3a3}
+.theme-noir .cv-tech-tag{font-size:.64em;border:1px solid #404040;color:#d4d4d4;padding:1px 8px;display:inline-block;margin:3px 3px 0 0;letter-spacing:.06em}
+.theme-noir .cv-interest-tag{font-size:.74em;color:#d4d4d4;border-bottom:1px solid #404040;display:inline-block;margin:2px 10px 2px 0}
+.theme-noir .cv-ref-item{font-size:.78em;margin-bottom:7px;color:#d4d4d4}
+.theme-noir .cv-ref-name{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="notif-container" id="notifContainer"></div>
+
+<!-- ═══ PALETTE DE COMMANDES (Ctrl+K) ═══ -->
+<div class="command-overlay" id="commandOverlay">
+  <div class="command-box">
+    <div class="command-input-wrap">
+      <i data-lucide="search" style="width:18px;height:18px;color:var(--text3)"></i>
+      <input class="command-input" id="commandInput" placeholder="Rechercher une action, un thème, une couleur…" autocomplete="off"/>
+      <span style="font-size:.72rem;color:var(--text3)">ESC</span>
+    </div>
+    <div class="command-list" id="commandList"></div>
+    <div class="command-footer">
+      <span><kbd>↑↓</kbd> naviguer</span><span><kbd>↵</kbd> exécuter</span><span><kbd>ESC</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL MES CV ═══ -->
+<div class="modal-overlay" id="profilesModal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><span class="modal-title">Mes CV</span><button class="btn-icon" onclick="CVision.UI.closeModal('profilesModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="profilesModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="CVision.MultiProfiles.duplicate()"><i data-lucide="copy"></i> Dupliquer le CV actuel</button>
+      <button class="btn btn-primary" onclick="CVision.MultiProfiles.create()"><i data-lucide="plus"></i> Nouveau CV vierge</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ASSISTANT IA ═══ -->
+<div class="modal-overlay" id="aiModal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><span class="modal-title">✨ Coach Carrière IA</span><button class="btn-icon" onclick="CVision.UI.closeModal('aiModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('audit')">🔍 Auditer mon CV</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('summary')">📝 Générer un résumé</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('improve')">⚡ Améliorer mes descriptions</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('verbs')">💬 Verbes d'action</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('keywords')">🎯 Mots-clés de mon métier</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('letter')">✉️ Lettre de motivation</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('linkedin')">💼 Bio LinkedIn</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('interview')">🎤 Questions d'entretien</button>
+        <button class="btn btn-xs btn-secondary" onclick="CVision.AI.quickAction('ideas')">💡 Suggérer des ajouts</button>
+      </div>
+      <div class="ai-chat" id="aiChat" style="min-height:180px;max-height:340px;overflow-y:auto;padding:4px 2px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <input class="form-control" id="aiInput" placeholder="Demandez n'importe quoi : « comment présenter un trou dans mon CV ? »" style="flex:1" onkeydown="if(event.key==='Enter')CVision.AI.send()"/>
+        <button class="btn btn-primary" onclick="CVision.AI.send()"><i data-lucide="send"></i></button>
+      </div>
+      <p style="font-size:.7rem;color:var(--text3);margin-top:8px">🔒 Coach 100% local : l'analyse tourne dans votre navigateur, aucune donnée n'est envoyée.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ATS ═══ -->
+<div class="modal-overlay" id="atsModal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><span class="modal-title">📊 Analyse ATS Pro</span><button class="btn-icon" onclick="CVision.UI.closeModal('atsModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px">
+        <div class="form-label" style="margin-bottom:8px">Offre d'emploi ciblée (optionnel mais recommandé)</div>
+        <textarea class="form-control" id="jobOfferInput" rows="4" placeholder="Collez ici le texte complet de l'offre d'emploi : le score de matching sera calculé sur ses vrais mots-clés…"></textarea>
+        <button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="CVision.ATS.analyze()"><i data-lucide="scan-search"></i> Lancer l'analyse</button>
+      </div>
+      <div id="atsModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL EXPORT ═══ -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Exporter le CV</span><button class="btn-icon" onclick="CVision.UI.closeModal('exportModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <button class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:20px;height:auto" onclick="CVision.Export.toPDF()"><i data-lucide="file-text" style="width:24px;height:24px;color:var(--accent)"></i><span style="font-weight:600">PDF</span><span style="font-size:.74rem;color:var(--text2)">Multi-pages A4</span></button>
+        <button class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:20px;height:auto" onclick="CVision.Export.toPrint()"><i data-lucide="printer" style="width:24px;height:24px;color:var(--accent)"></i><span style="font-weight:600">Imprimer</span><span style="font-size:.74rem;color:var(--text2)">Via navigateur</span></button>
+        <button class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:20px;height:auto" onclick="CVision.Export.toPNG()"><i data-lucide="image" style="width:24px;height:24px;color:var(--accent)"></i><span style="font-weight:600">PNG</span><span style="font-size:.74rem;color:var(--text2)">Image HD ×2</span></button>
+        <button class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:20px;height:auto" onclick="CVision.Export.toTXT()"><i data-lucide="align-left" style="width:24px;height:24px;color:var(--accent)"></i><span style="font-weight:600">Texte brut</span><span style="font-size:.74rem;color:var(--text2)">100% ATS-friendly</span></button>
+        <button class="btn btn-secondary" style="flex-direction:column;gap:6px;padding:20px;height:auto;grid-column:1/-1" onclick="CVision.Storage.exportJSON()"><i data-lucide="database" style="width:24px;height:24px;color:var(--accent)"></i><span style="font-weight:600">Sauvegarde JSON</span><span style="font-size:.74rem;color:var(--text2)">Toutes vos données, réimportables plus tard</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL IMPORT ═══ -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Importer un CV</span><button class="btn-icon" onclick="CVision.UI.closeModal('importModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <p style="color:var(--text2);font-size:.875rem;margin-bottom:16px">Importez un fichier JSON exporté depuis CVision : il sera ajouté à votre liste de CV.</p>
+      <div class="photo-upload-area" onclick="document.getElementById('jsonImportInput').click()">
+        <i data-lucide="upload-cloud" style="width:32px;height:32px;color:var(--text3);margin:0 auto 8px;display:block"></i>
+        <p style="font-size:.875rem;font-weight:500">Choisir le fichier</p>
+        <p style="font-size:.74rem;color:var(--text2)">Format CVision (.json)</p>
+      </div>
+      <input type="file" id="jsonImportInput" accept=".json" style="display:none" onchange="CVision.Storage.importJSON(this)"/>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL OUTILS ═══ -->
+<div class="modal-overlay" id="toolModal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><span class="modal-title" id="toolModalTitle">Outil</span><button class="btn-icon" onclick="CVision.UI.closeModal('toolModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="toolModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="CVision.Tools.copyResult()"><i data-lucide="clipboard-copy"></i> Copier</button>
+      <button class="btn btn-secondary" onclick="CVision.UI.closeModal('toolModal')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PAGE D'ACCUEIL ════════════════ -->
+<div class="page active" id="page-landing">
+  <nav class="navbar">
+    <div class="navbar-brand"><div class="logo-icon">CV</div>CVision</div>
+    <div class="navbar-links"><a href="#fonctionnalites">Fonctionnalités</a><a href="#modeles">Modèles</a><a href="#faq">FAQ</a></div>
+    <div class="navbar-actions">
+      <button class="btn-icon" onclick="CVision.ThemeManager.toggle()" data-tooltip="Mode sombre"><i data-lucide="moon"></i></button>
+      <button class="btn btn-primary btn-sm" onclick="CVision.UI.showApp()">Créer mon CV — Gratuit</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Gratuit pour toujours · 100% privé · Coach IA intégré</div>
+    <h1>Un CV qui <span>raconte</span> votre valeur, pas juste votre parcours</h1>
+    <p>CVision est un studio de carrière complet : 8 modèles premium, coach IA qui audite et suggère, analyse ATS sur vraies offres d'emploi, export PDF — sans inscription, sans serveur.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-xl" onclick="CVision.UI.showApp()"><i data-lucide="zap"></i> Créer mon CV maintenant</button>
+      <button class="btn btn-secondary btn-xl" onclick="CVision.UI.showApp();setTimeout(()=>CVision.ResumeBuilder.loadExample(),300)"><i data-lucide="play"></i> Essayer avec un exemple</button>
+    </div>
+    <div class="hero-mini-cv">
+      <div class="col1"><div class="dot"></div><div class="bar" style="background:rgba(255,255,255,.6)"></div><div class="bar" style="background:rgba(255,255,255,.3);width:70%"></div><div class="bar" style="background:rgba(255,255,255,.3);width:85%"></div></div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;color:#0f172a">Aperçu en direct</div>
+        <div class="typed" id="heroTyped"></div>
+        <div style="height:5px;background:#e2e8f0;border-radius:99px;margin:10px 0 6px"></div>
+        <div style="height:5px;background:#e2e8f0;border-radius:99px;width:80%;margin-bottom:6px"></div>
+        <div style="height:5px;background:#e2e8f0;border-radius:99px;width:60%"></div>
+        <div style="margin-top:12px;display:flex;gap:6px"><span class="badge badge-green">ATS 92%</span><span class="badge badge-yellow">1 page</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item"><span class="num">8</span><span class="label">Modèles premium</span></div>
+    <div class="stat-item"><span class="num">13</span><span class="label">Palettes de couleurs</span></div>
+    <div class="stat-item"><span class="num">100%</span><span class="label">Gratuit pour toujours</span></div>
+    <div class="stat-item"><span class="num">∞</span><span class="label">CV illimités</span></div>
+    <div class="stat-item"><span class="num">0</span><span class="label">Donnée envoyée</span></div>
+  </div>
+
+  <section class="section" id="fonctionnalites" style="background:var(--bg)">
+    <div class="section-header">
+      <div class="section-tag">Fonctionnalités</div>
+      <h2>Tout ce qu'il faut pour décrocher l'entretien</h2>
+      <p>Les meilleures fonctions des plateformes payantes, réunies dans un outil libre.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="brain"></i></div><h3>Coach Carrière IA</h3><p>Il audite votre CV en direct, repère les faiblesses (verbes mous, résultats non chiffrés, sections manquantes) et propose des corrections applicables en un clic.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="target"></i></div><h3>Analyse ATS sur vraie offre</h3><p>Collez une offre d'emploi : CVision extrait ses mots-clés réels et calcule votre taux de matching, avec la liste exacte de ce qui manque.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="eye"></i></div><h3>Aperçu temps réel</h3><p>Chaque frappe se reflète instantanément, avec jauge de remplissage de page et ligne de coupe A4.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="palette"></i></div><h3>8 thèmes × 13 couleurs × 6 typos</h3><p>Plus de 600 combinaisons visuelles, plus densité, taille de police et interligne réglables.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="list-ordered"></i></div><h3>Sections sur mesure</h3><p>Réordonnez, masquez ou ajoutez vos propres sections (bénévolat, publications, permis…) librement.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="undo-2"></i></div><h3>Annuler / Rétablir</h3><p>Historique complet de vos modifications avec Ctrl+Z / Ctrl+Shift+Z. Expérimentez sans peur.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="lock"></i></div><h3>100% privé — Local First</h3><p>Vos données restent dans votre navigateur. Aucun serveur, aucun compte, aucun tracking.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="download"></i></div><h3>Export PDF, PNG, TXT, JSON</h3><p>PDF multi-pages haute définition, image HD, texte brut compatible robots ATS, sauvegarde JSON.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i data-lucide="command"></i></div><h3>Palette de commandes</h3><p>Ctrl+K pour tout piloter au clavier : thèmes, couleurs, exports, outils — comme dans Linear.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="modeles" style="background:var(--bg2)">
+    <div class="section-header"><div class="section-tag">Modèles</div><h2>8 modèles professionnels inclus</h2><p>Chacun s'adapte à vos couleurs, votre typo et votre densité.</p></div>
+    <div class="templates-grid" id="templatesGrid"></div>
+    <div style="text-align:center;margin-top:40px"><button class="btn btn-primary btn-lg" onclick="CVision.UI.showApp()"><i data-lucide="arrow-right"></i> Commencer maintenant</button></div>
+  </section>
+
+  <section class="section" style="background:var(--bg)">
+    <div class="section-header"><div class="section-tag">Témoignages</div><h2>Ils ont décroché leur poste avec CVision</h2></div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Le coach IA m'a fait remarquer que je n'avais aucun résultat chiffré. J'ai corrigé, et 3 entretiens la semaine suivante."</p><div class="testimonial-author"><div class="author-avatar">SA</div><div><div class="author-name">Sarah A.</div><div class="author-role">Développeuse Front-End</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"J'ai collé l'offre d'emploi dans l'analyse ATS : mon score est passé de 54% à 89% en suivant les mots-clés manquants. CDI signé."</p><div class="testimonial-author"><div class="author-avatar">KM</div><div><div class="author-name">Karim M.</div><div class="author-role">Data Analyst</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Tout est stocké en local, rien ne part sur un serveur. Et le rendu du thème Noir Élégant est superbe pour le secteur du luxe."</p><div class="testimonial-author"><div class="author-avatar">LB</div><div><div class="author-name">Laura B.</div><div class="author-role">Cheffe de Projet</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="background:var(--bg2)">
+    <div class="section-header"><div class="section-tag">FAQ</div><h2>Questions fréquentes</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-question" onclick="CVision.UI.toggleFaq(this)">CVision est-il vraiment gratuit ? <i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0"></i></button><div class="faq-answer"><p>Oui, et il le restera. Thèmes, coach IA, analyse ATS, exports : tout est accessible sans paiement ni inscription.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="CVision.UI.toggleFaq(this)">Où vont mes données ? <i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0"></i></button><div class="faq-answer"><p>Nulle part. CVision est « Local First » : tout est stocké dans votre navigateur et n'en sort que si vous exportez un fichier. Pensez à exporter une sauvegarde JSON régulièrement.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="CVision.UI.toggleFaq(this)">Comment fonctionne le coach IA ? <i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0"></i></button><div class="faq-answer"><p>Un moteur d'analyse local examine votre contenu : structure, longueurs, verbes d'action, résultats chiffrés, mots-clés métier. Il génère résumés, lettres et suggestions à partir de vos vraies données, directement dans le navigateur.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="CVision.UI.toggleFaq(this)">L'analyse ATS est-elle fiable ? <i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0"></i></button><div class="faq-answer"><p>Elle reproduit la logique des robots de tri : correspondance de mots-clés avec l'offre, structure standard, lisibilité machine. Collez une vraie offre pour un matching précis.</p></div></div>
+      <div class="faq-item"><button class="faq-question" onclick="CVision.UI.toggleFaq(this)">Puis-je gérer plusieurs CV ? <i data-lucide="chevron-down" style="width:16px;height:16px;flex-shrink:0"></i></button><div class="faq-answer"><p>Oui : créez, dupliquez, renommez et supprimez autant de versions que vous voulez — par exemple une par type de poste visé.</p></div></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Votre prochain emploi commence ici</h2>
+    <p>Construisez en quelques minutes un CV que les recruteurs — et leurs robots — vont adorer.</p>
+    <button class="btn btn-white btn-xl" onclick="CVision.UI.showApp()"><i data-lucide="zap"></i> Créer mon CV maintenant</button>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="navbar-brand" style="font-size:1.2rem"><div class="logo-icon" style="width:28px;height:28px;font-size:.9rem">CV</div>CVision</div>
+        <p>Le studio de carrière gratuit et privé. Créez un CV professionnel en quelques minutes, sans inscription.</p>
+        <div style="margin-top:12px"><span class="privacy-badge">🔒 100% Privé — Local First</span></div>
+      </div>
+      <div class="footer-col"><h4>Produit</h4><ul><li><a href="#fonctionnalites">Fonctionnalités</a></li><li><a href="#modeles">Modèles</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Outils</h4><ul><li><a href="#" onclick="CVision.UI.showApp();return false">Coach IA</a></li><li><a href="#" onclick="CVision.UI.showApp();return false">Analyse ATS</a></li><li><a href="#" onclick="CVision.UI.showApp();return false">Export PDF</a></li></ul></div>
+      <div class="footer-col"><h4>Légal</h4><ul><li><a href="#">Confidentialité</a></li><li><a href="#">CGU</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CVision. Tous droits réservés.</span><span>Fait avec ♥ · Aucune donnée collectée</span></div>
+  </footer>
+</div>
+
+<!-- ════════════════ APPLICATION ════════════════ -->
+<div class="page" id="page-app" style="position:relative">
+  <header class="app-header">
+    <div class="app-header-left">
+      <button class="btn-icon" onclick="CVision.UI.showLanding()" data-tooltip="Accueil"><i data-lucide="arrow-left"></i></button>
+      <div class="app-brand"><div class="logo-icon" style="width:28px;height:28px;font-size:.82rem">CV</div>CVision</div>
+      <button class="btn-icon sm" onclick="CVision.History.undo()" data-tooltip="Annuler (Ctrl+Z)"><i data-lucide="undo-2"></i></button>
+      <button class="btn-icon sm" onclick="CVision.History.redo()" data-tooltip="Rétablir (Ctrl+Shift+Z)"><i data-lucide="redo-2"></i></button>
+    </div>
+    <div class="app-header-center">
+      <div class="profile-switcher" onclick="CVision.MultiProfiles.openModal()">
+        <i data-lucide="layers" style="width:15px;height:15px;color:var(--text2)"></i>
+        <span class="profile-name" id="currentProfileName">Mon CV</span>
+        <i data-lucide="chevrons-up-down" style="width:13px;height:13px;color:var(--text2)"></i>
+      </div>
+    </div>
+    <div class="app-header-right">
+      <div class="save-indicator" id="saveIndicator"><div class="save-dot"></div><span id="saveText">Sauvegardé</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="CVision.AI.openWithAudit()"><i data-lucide="sparkles"></i> Coach IA</button>
+      <button class="btn btn-ghost btn-sm" onclick="CVision.UI.openModal('atsModal');CVision.ATS.analyze()"><i data-lucide="bar-chart-2"></i> ATS</button>
+      <button class="btn-icon" id="anonBtn" onclick="CVision.UI.toggleAnonymous()" data-tooltip="Mode anonyme"><i data-lucide="eye-off"></i></button>
+      <button class="btn-icon" onclick="CVision.ThemeManager.toggle()" data-tooltip="Clair / Sombre"><i data-lucide="moon"></i></button>
+      <button class="btn-icon" onclick="CVision.UI.openModal('importModal')" data-tooltip="Importer"><i data-lucide="upload"></i></button>
+      <button class="btn btn-primary btn-sm" onclick="CVision.UI.openModal('exportModal')"><i data-lucide="download"></i> Exporter</button>
+      <button class="btn-icon" onclick="CVision.CommandPalette.open()" data-tooltip="Commandes (Ctrl+K)"><i data-lucide="command"></i></button>
+    </div>
+  </header>
+
+  <div style="display:flex;margin-top:56px;height:calc(100vh - 56px)">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" id="tab-info" onclick="CVision.UI.switchPanel('info',this)"><i data-lucide="user"></i><span>Profil</span></button>
+        <button class="sidebar-tab" id="tab-sections" onclick="CVision.UI.switchPanel('sections',this)"><i data-lucide="list"></i><span>Sections</span></button>
+        <button class="sidebar-tab" id="tab-design" onclick="CVision.UI.switchPanel('design',this)"><i data-lucide="palette"></i><span>Design</span></button>
+        <button class="sidebar-tab" id="tab-tools" onclick="CVision.UI.switchPanel('tools',this)"><i data-lucide="wrench"></i><span>Outils</span></button>
+      </div>
+      <div class="sidebar-content">
+
+        <!-- ── PANEL PROFIL ── -->
+        <div class="sidebar-panel active" id="panel-info">
+          <button class="btn btn-secondary btn-sm w-full" style="margin-bottom:10px" onclick="CVision.ResumeBuilder.loadExample()"><i data-lucide="wand-2"></i> Remplir avec un exemple complet</button>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="camera" style="width:14px;height:14px"></i> Photo de profil</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body">
+              <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
+                <div id="photoPreviewWrap" style="display:none;width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid var(--border)"><img id="photoPreviewImg" src="" alt="" style="width:100%;height:100%;object-fit:cover"/></div>
+                <i data-lucide="upload-cloud" id="photoUploadIcon" style="width:26px;height:26px;color:var(--text3);display:block;margin:0 auto 8px"></i>
+                <p id="photoUploadText" style="font-size:.8rem;font-weight:500">Choisir une image</p>
+                <p style="font-size:.72rem;color:var(--text2)">PNG, JPG (max 3 Mo)</p>
+              </div>
+              <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="CVision.ResumeBuilder.handlePhoto(this)"/>
+              <div style="margin-top:12px"><label class="form-label">Taille (<span id="photoSizeVal">90</span> px)</label><input type="range" id="photoSizeRange" min="56" max="160" value="90" style="width:100%" oninput="CVision.ResumeBuilder.setPhotoDimension('size',this.value)"/></div>
+              <div class="form-row" style="margin-top:8px">
+                <div><label class="form-label">Décalage X</label><input type="range" id="photoXRange" min="-40" max="40" value="0" style="width:100%" oninput="CVision.ResumeBuilder.setPhotoDimension('x',this.value)"/></div>
+                <div><label class="form-label">Décalage Y</label><input type="range" id="photoYRange" min="-40" max="40" value="0" style="width:100%" oninput="CVision.ResumeBuilder.setPhotoDimension('y',this.value)"/></div>
+              </div>
+              <div style="margin-top:10px"><div class="form-label">Forme</div>
+                <div class="seg" id="photoShapeSeg">
+                  <button data-shape="round" onclick="CVision.ResumeBuilder.setPhotoShape('round')">● Ronde</button>
+                  <button data-shape="rounded" onclick="CVision.ResumeBuilder.setPhotoShape('rounded')">▢ Arrondie</button>
+                  <button data-shape="square" onclick="CVision.ResumeBuilder.setPhotoShape('square')">■ Carrée</button>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-danger w-full" style="margin-top:10px" onclick="CVision.ResumeBuilder.removePhoto()">Supprimer la photo</button>
+            </div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="id-card" style="width:14px;height:14px"></i> Informations personnelles</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Prénom</label><input class="form-control" data-field="firstName" placeholder="Jean" oninput="CVision.ResumeBuilder.update(this)"/></div>
+                <div class="form-group"><label class="form-label">Nom</label><input class="form-control" data-field="lastName" placeholder="Dupont" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              </div>
+              <div class="form-group"><label class="form-label">Titre / Profession</label><input class="form-control" data-field="jobTitle" placeholder="Développeur Full Stack" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              <div class="form-group"><label class="form-label">Résumé professionnel <button class="btn btn-xs btn-ghost" style="float:right;color:var(--accent)" onclick="CVision.AI.quickAction('summary');CVision.UI.openModal('aiModal')">✨ Générer</button></label><textarea class="form-control" data-field="summary" placeholder="2 à 3 phrases percutantes sur votre valeur…" rows="3" oninput="CVision.ResumeBuilder.update(this)"></textarea><div class="char-hint" id="summaryHint"></div></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" data-field="email" type="email" placeholder="jean@exemple.fr" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              <div class="form-group"><label class="form-label">Téléphone</label><input class="form-control" data-field="phone" placeholder="+33 6 00 00 00 00" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              <div class="form-group"><label class="form-label">Ville / Adresse</label><input class="form-control" data-field="address" placeholder="Paris, France" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              <div class="form-group"><label class="form-label">Site web</label><input class="form-control" data-field="website" placeholder="https://monsite.fr" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">LinkedIn</label><input class="form-control" data-field="linkedin" placeholder="linkedin.com/in/…" oninput="CVision.ResumeBuilder.update(this)"/></div>
+                <div class="form-group"><label class="form-label">GitHub</label><input class="form-control" data-field="github" placeholder="github.com/…" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Nationalité</label><input class="form-control" data-field="nationality" placeholder="Française" oninput="CVision.ResumeBuilder.update(this)"/></div>
+                <div class="form-group"><label class="form-label">Permis</label><input class="form-control" data-field="driving" placeholder="Permis B" oninput="CVision.ResumeBuilder.update(this)"/></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PANEL SECTIONS (rendu dynamique) ── -->
+        <div class="sidebar-panel" id="panel-sections">
+          <p style="font-size:.72rem;color:var(--text3);margin-bottom:10px">⠿ Réordonnez avec les flèches, masquez avec l'interrupteur. Tout se reflète instantanément.</p>
+          <div id="sectionsContainer"></div>
+          <button class="btn btn-secondary btn-sm w-full" style="margin-top:6px" onclick="CVision.ResumeBuilder.addCustomSection()"><i data-lucide="plus-circle"></i> Ajouter une section personnalisée</button>
+        </div>
+
+        <!-- ── PANEL DESIGN ── -->
+        <div class="sidebar-panel" id="panel-design">
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="layout-template" style="width:14px;height:14px"></i> Modèle</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="themeButtons"></div></div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="droplets" style="width:14px;height:14px"></i> Couleur principale</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body">
+              <div class="color-grid" id="colorGrid"></div>
+              <label class="btn btn-secondary btn-sm w-full" style="cursor:pointer;justify-content:center">🎨 Couleur personnalisée<input type="color" style="opacity:0;position:absolute;width:0;height:0" oninput="CVision.ThemeManager.setCustomColor(this.value)"/></label>
+            </div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="type" style="width:14px;height:14px"></i> Typographie</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body"><div style="display:flex;flex-direction:column;gap:6px" id="fontButtons"></div></div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="sliders-horizontal" style="width:14px;height:14px"></i> Mise en page fine</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body">
+              <div class="form-label">Densité</div>
+              <div class="seg" id="densitySeg" style="margin-bottom:12px">
+                <button data-d="compact" onclick="CVision.ThemeManager.setDensity('compact')">Compact</button>
+                <button data-d="normal" onclick="CVision.ThemeManager.setDensity('normal')">Normal</button>
+                <button data-d="aere" onclick="CVision.ThemeManager.setDensity('aere')">Aéré</button>
+              </div>
+              <label class="form-label">Taille du texte (<span id="fontScaleVal">100</span>%)</label>
+              <input type="range" id="fontScaleRange" min="80" max="115" value="100" style="width:100%;margin-bottom:12px" oninput="CVision.ThemeManager.setFontScale(this.value)"/>
+              <label class="form-label">Interligne (<span id="lineHVal">1.6</span>)</label>
+              <input type="range" id="lineHRange" min="13" max="20" value="16" style="width:100%" oninput="CVision.ThemeManager.setLineHeight(this.value)"/>
+              <button class="btn btn-primary btn-sm w-full" style="margin-top:14px" onclick="CVision.SmartFit.adjust()"><i data-lucide="minimize-2"></i> Smart-Fit : tout faire tenir sur 1 page</button>
+              <button class="btn btn-secondary btn-sm w-full" style="margin-top:6px" onclick="CVision.SmartFit.reset()">Réinitialiser la mise en page</button>
+            </div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)"><div class="sidebar-section-title"><i data-lucide="monitor" style="width:14px;height:14px"></i> Interface</div><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text3)"></i></div>
+            <div class="sidebar-section-body"><div style="display:flex;gap:8px"><button class="btn btn-secondary btn-sm" style="flex:1" onclick="CVision.ThemeManager.setAppTheme('light')">☀️ Clair</button><button class="btn btn-secondary btn-sm" style="flex:1" onclick="CVision.ThemeManager.setAppTheme('dark')">🌙 Sombre</button></div></div>
+          </div>
+        </div>
+
+        <!-- ── PANEL OUTILS ── -->
+        <div class="sidebar-panel" id="panel-tools">
+          <div id="coachInline" style="margin-bottom:10px"></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.AI.openWithAudit()"><i data-lucide="sparkles" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Coach Carrière IA</div><div style="font-size:.72rem;color:var(--text2)">Audit, résumés, suggestions proactives</div></div></button>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.UI.openModal('atsModal');CVision.ATS.analyze()"><i data-lucide="target" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Analyse ATS Pro</div><div style="font-size:.72rem;color:var(--text2)">Matching avec une vraie offre</div></div></button>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.Tools.openLetter()"><i data-lucide="mail" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Lettre de motivation</div><div style="font-size:.72rem;color:var(--text2)">Générée depuis vos vraies données</div></div></button>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.Tools.openLinkedIn()"><i data-lucide="linkedin" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Bio LinkedIn</div><div style="font-size:.72rem;color:var(--text2)">Résumé optimisé pour votre profil</div></div></button>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.Tools.openInterview()"><i data-lucide="mic" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Préparer l'entretien</div><div style="font-size:.72rem;color:var(--text2)">Questions probables selon votre CV</div></div></button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:2px 0"/>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.Storage.exportJSON()"><i data-lucide="save" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Sauvegarder (.json)</div><div style="font-size:.72rem;color:var(--text2)">Exporter toutes vos données</div></div></button>
+            <button class="btn btn-secondary w-full" style="justify-content:flex-start;gap:10px;text-align:left" onclick="CVision.UI.openModal('importModal')"><i data-lucide="folder-open" style="color:var(--accent);width:18px;height:18px;flex-shrink:0"></i><div><div style="font-size:.85rem;font-weight:600">Importer un CV</div><div style="font-size:.72rem;color:var(--text2)">Reprendre un fichier JSON</div></div></button>
+            <div style="padding:12px;background:var(--bg2);border-radius:var(--radius-sm);border:1px solid var(--border);margin-top:4px">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span>🔒</span><span style="font-size:.8rem;font-weight:600">100% Privé</span></div>
+              <p style="font-size:.72rem;color:var(--text2);line-height:1.5">Vos données ne quittent jamais votre appareil. Aucun serveur impliqué.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="mainArea">
+      <div class="preview-toolbar">
+        <div class="toolbar-left">
+          <div class="page-budget">
+            <span id="budgetLabel">Page 1 :</span>
+            <div class="budget-bar"><div class="budget-fill" id="budgetFill" style="width:5%"></div></div>
+            <span id="budgetPct">5%</span>
+          </div>
+          <div class="completeness-pill" onclick="CVision.AI.openWithAudit()" data-tooltip="Complétude du CV — cliquez pour l'audit IA">
+            <div class="completeness-ring" id="cring"><span id="cringTxt">0</span></div>
+            <span id="cpctLabel">Complétude</span>
+          </div>
+          <span style="font-size:.72rem;color:var(--text3)" id="wordCount"></span>
+        </div>
+        <div class="toolbar-right">
+          <div class="zoom-controls">
+            <button class="btn-icon sm" onclick="CVision.UI.zoomOut()" data-tooltip="Dézoomer"><i data-lucide="zoom-out"></i></button>
+            <span class="zoom-value" id="zoomValue">100%</span>
+            <button class="btn-icon sm" onclick="CVision.UI.zoomIn()" data-tooltip="Zoomer"><i data-lucide="zoom-in"></i></button>
+          </div>
+          <button class="btn-icon" onclick="CVision.UI.openModal('exportModal')" data-tooltip="Exporter"><i data-lucide="download"></i></button>
+        </div>
+      </div>
+      <div class="cv-wrapper" id="cvWrapper">
+        <div class="page-break-line" id="pageBreakLine"><span class="page-break-label">Fin de la page 1 (A4)</span></div>
+        <div class="cv-document theme-moderne" id="cvDocument"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CVision = (() => {
+
+  /* ══ STOCKAGE SÛR (localStorage + repli mémoire) ══ */
+  const mem = {};
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] ?? null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } },
+  };
+
+  const SECTION_DEFS = {
+    summary:{title:'Profil',icon:'align-left'},
+    experiences:{title:'Expériences',icon:'briefcase'},
+    education:{title:'Formations',icon:'graduation-cap'},
+    skills:{title:'Compétences',icon:'code-2'},
+    languages:{title:'Langues',icon:'globe-2'},
+    certifications:{title:'Certifications',icon:'award'},
+    projects:{title:'Projets',icon:'folder-open'},
+    interests:{title:"Centres d'intérêt",icon:'heart'},
+    references:{title:'Références',icon:'users'},
+  };
+
+  const defaultData = () => ({
+    id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    name: 'Mon CV Principal',
+    theme: 'moderne', color: 'blue', font: 'premium', appTheme: 'light',
+    anonymous: false,
+    photoShape: 'round', photoData: null, photoSize: 90, photoX: 0, photoY: 0,
+    density: 'normal', fontScale: 100, lineHeight: 16,
+    info: { firstName:'', lastName:'', jobTitle:'', summary:'', email:'', phone:'', address:'', website:'', linkedin:'', github:'', nationality:'', driving:'' },
+    sections: Object.keys(SECTION_DEFS).map(k => ({ id:k, type:k, title:SECTION_DEFS[k].title, visible:true })),
+    customSections: {},
+    experiences: [], education: [], skills: [], languages: [],
+    certifications: [], projects: [], interests: [], references: []
+  });
+
+  let currentProfile = null;
+  let zoom = 100, saveTimeout = null, isAnonymous = false;
+
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  /* ══ MIGRATION DE PROFILS ANCIENS ══ */
+  function migrate(p){
+    const d = defaultData();
+    for (const k of Object.keys(d)) if (p[k] === undefined) p[k] = d[k];
+    for (const k of Object.keys(d.info)) if (p.info[k] === undefined) p.info[k] = '';
+    if (!Array.isArray(p.sections) || !p.sections.length) p.sections = d.sections;
+    Object.keys(SECTION_DEFS).forEach(k => { if (!p.sections.find(s=>s.id===k)) p.sections.push({id:k,type:k,title:SECTION_DEFS[k].title,visible:true}); });
+    return p;
+  }
+
+  /* ══ STORAGE ══ */
+  const Storage = {
+    PROFILES_KEY:'cvision_profiles', ACTIVE_KEY:'cvision_active_id',
+    getProfiles(){ try{ return (JSON.parse(store.get(this.PROFILES_KEY))||[]).map(migrate); }catch{ return []; } },
+    saveProfiles(p){ store.set(this.PROFILES_KEY, JSON.stringify(p)); },
+    getActiveId(){ return store.get(this.ACTIVE_KEY); },
+    setActiveId(id){ store.set(this.ACTIVE_KEY, id); },
+    loadActive(){
+      let profiles = this.getProfiles();
+      if (!profiles.length){ const d = defaultData(); profiles=[d]; this.saveProfiles(profiles); this.setActiveId(d.id); }
+      const aid = this.getActiveId();
+      currentProfile = profiles.find(p=>p.id===aid) || profiles[0];
+      this.setActiveId(currentProfile.id);
+    },
+    save(){
+      let profiles = this.getProfiles();
+      const idx = profiles.findIndex(p=>p.id===currentProfile.id);
+      if (idx>-1) profiles[idx]=currentProfile; else profiles.push(currentProfile);
+      this.saveProfiles(profiles);
+      const ind=document.getElementById('saveIndicator'), txt=document.getElementById('saveText');
+      if (ind){ ind.className='save-indicator saved'; txt.textContent='Enregistré localement'; setTimeout(()=>{ind.className='save-indicator';},2000); }
+    },
+    scheduleSave(){ clearTimeout(saveTimeout); saveTimeout=setTimeout(()=>{ this.save(); History.push(); },450); },
+    exportJSON(){
+      const blob=new Blob([JSON.stringify(currentProfile,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download=(currentProfile.name||'cv').replace(/\s+/g,'-')+'.json'; a.click(); URL.revokeObjectURL(url);
+      Notifications.show('Sauvegarde JSON téléchargée !','success');
+    },
+    importJSON(input){
+      const file=input.files[0]; if(!file) return;
+      const reader=new FileReader();
+      reader.onload=e=>{
+        try{
+          const data=migrate(JSON.parse(e.target.result));
+          if(!data.info) throw new Error();
+          data.id=Date.now().toString(36);
+          let profiles=Storage.getProfiles(); profiles.push(data); Storage.saveProfiles(profiles);
+          currentProfile=data; Storage.setActiveId(data.id);
+          UI.syncFromProfile(); ResumeBuilder.render();
+          UI.closeModal('importModal');
+          Notifications.show('CV importé avec succès !','success');
+        }catch{ Notifications.show("Ce fichier n'est pas une sauvegarde CVision valide.",'error'); }
+      };
+      reader.readAsText(file); input.value='';
+    }
+  };
+
+  /* ══ HISTORIQUE (Annuler / Rétablir) ══ */
+  const History = {
+    stack:[], pos:-1, max:60, locked:false,
+    push(){
+      if (this.locked || !currentProfile) return;
+      const snap=JSON.stringify(currentProfile);
+      if (this.stack[this.pos]===snap) return;
+      this.stack=this.stack.slice(0,this.pos+1); this.stack.push(snap);
+      if (this.stack.length>this.max) this.stack.shift();
+      this.pos=this.stack.length-1;
+    },
+    restore(snap){
+      this.locked=true;
+      currentProfile=migrate(JSON.parse(snap));
+      let profiles=Storage.getProfiles();
+      const i=profiles.findIndex(p=>p.id===currentProfile.id);
+      if(i>-1) profiles[i]=currentProfile; Storage.saveProfiles(profiles);
+      UI.syncFromProfile(); ResumeBuilder.render();
+      this.locked=false;
+    },
+    undo(){ if(this.pos>0){ this.pos--; this.restore(this.stack[this.pos]); Notifications.show('Modification annulée','info',1400);} },
+    redo(){ if(this.pos<this.stack.length-1){ this.pos++; this.restore(this.stack[this.pos]); Notifications.show('Modification rétablie','info',1400);} }
+  };
+
+  /* ══ NOTIFICATIONS ══ */
+  const Notifications = {
+    show(message,type='info',duration=3000){
+      const c=document.getElementById('notifContainer'); if(!c) return;
+      const n=document.createElement('div'); n.className='notif '+type;
+      const icons={success:'check-circle',error:'alert-circle',info:'info',warning:'alert-triangle'};
+      n.innerHTML='<i data-lucide="'+(icons[type]||'info')+'" style="width:16px;height:16px;flex-shrink:0"></i><span>'+message+'</span>';
+      c.appendChild(n); if(window.lucide) lucide.createIcons({nodes:[n]});
+      setTimeout(()=>{ n.style.animation='slideOut .3s ease forwards'; setTimeout(()=>n.remove(),300); },duration);
+    }
+  };
+
+  /* ══ UI ══ */
+  const UI = {
+    showApp(){
+      document.getElementById('page-landing').classList.remove('active');
+      document.getElementById('page-app').classList.add('active');
+      Storage.loadActive(); History.push();
+      this.syncFromProfile(); ResumeBuilder.renderSectionManager(); ResumeBuilder.render(); AI.renderInlineCoach();
+      setTimeout(()=>lucide.createIcons(),100);
+    },
+    showLanding(){
+      document.getElementById('page-app').classList.remove('active');
+      document.getElementById('page-landing').classList.add('active');
+      lucide.createIcons();
+    },
+    syncFromProfile(){
+      if(!currentProfile) return;
+      const info=currentProfile.info;
+      document.querySelectorAll('#panel-info [data-field]').forEach(el=>{ el.value=info[el.dataset.field]||''; });
+      const wrap=document.getElementById('photoPreviewWrap');
+      if(currentProfile.photoData && wrap){
+        document.getElementById('photoPreviewImg').src=currentProfile.photoData;
+        wrap.style.display='block';
+        document.getElementById('photoUploadIcon').style.display='none';
+        document.getElementById('photoUploadText').textContent="Changer l'image";
+      } else if(wrap){
+        wrap.style.display='none';
+        document.getElementById('photoUploadIcon').style.display='block';
+        document.getElementById('photoUploadText').textContent='Choisir une image';
+      }
+      const r1=document.getElementById('photoSizeRange'); if(r1){r1.value=currentProfile.photoSize; document.getElementById('photoSizeVal').textContent=currentProfile.photoSize;}
+      const rx=document.getElementById('photoXRange'); if(rx) rx.value=currentProfile.photoX;
+      const ry=document.getElementById('photoYRange'); if(ry) ry.value=currentProfile.photoY;
+      document.documentElement.setAttribute('data-theme',currentProfile.appTheme||'light');
+      document.documentElement.setAttribute('data-color',currentProfile.color||'blue');
+      document.documentElement.setAttribute('data-font',currentProfile.font||'premium');
+      document.documentElement.style.removeProperty('--accent');
+      if(currentProfile.color==='custom' && currentProfile.customColor) ThemeManager.applyCustom(currentProfile.customColor);
+      const pn=document.getElementById('currentProfileName'); if(pn) pn.textContent=currentProfile.name;
+      isAnonymous=currentProfile.anonymous||false;
+      const ab=document.getElementById('anonBtn'); if(ab) ab.style.background=isAnonymous?'var(--accent-light)':'';
+      const fs=document.getElementById('fontScaleRange'); if(fs){fs.value=currentProfile.fontScale; document.getElementById('fontScaleVal').textContent=currentProfile.fontScale;}
+      const lh=document.getElementById('lineHRange'); if(lh){lh.value=currentProfile.lineHeight; document.getElementById('lineHVal').textContent=(currentProfile.lineHeight/10).toFixed(1);}
+      document.querySelectorAll('#densitySeg button').forEach(b=>b.classList.toggle('active',b.dataset.d===currentProfile.density));
+      document.querySelectorAll('#photoShapeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.shape===currentProfile.photoShape));
+      ThemeManager.applyLayoutVars();
+      ThemeManager.refreshPickers();
+      ResumeBuilder.renderSectionManager();
+      lucide.createIcons();
+    },
+    switchPanel(panel,btn){
+      document.querySelectorAll('.sidebar-panel').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('.sidebar-tab').forEach(b=>b.classList.remove('active'));
+      document.getElementById('panel-'+panel).classList.add('active');
+      btn.classList.add('active');
+      if(panel==='tools') AI.renderInlineCoach();
+    },
+    toggleSection(header){
+      const body=header.nextElementSibling; body.classList.toggle('collapsed');
+      const icon=header.querySelector('[data-lucide="chevron-down"]');
+      if(icon) icon.style.transform=body.classList.contains('collapsed')?'':'rotate(180deg)';
+    },
+    openModal(id){ document.getElementById(id).classList.add('open'); },
+    closeModal(id){ document.getElementById(id).classList.remove('open'); },
+    toggleFaq(btn){ btn.nextElementSibling.classList.toggle('open'); },
+    zoomIn(){ zoom=Math.min(zoom+10,140); this.applyZoom(); },
+    zoomOut(){ zoom=Math.max(zoom-10,60); this.applyZoom(); },
+    applyZoom(){
+      const doc=document.getElementById('cvDocument'); if(doc) doc.style.transform='scale('+(zoom/100)+')';
+      const w=document.getElementById('cvWrapper'); if(w&&doc) w.style.height=Math.round(doc.scrollHeight*zoom/100+40)+'px';
+      document.getElementById('zoomValue').textContent=zoom+'%';
+    },
+    toggleAnonymous(){
+      isAnonymous=!isAnonymous; currentProfile.anonymous=isAnonymous;
+      Storage.scheduleSave(); ResumeBuilder.render();
+      document.getElementById('anonBtn').style.background=isAnonymous?'var(--accent-light)':'';
+      Notifications.show(isAnonymous?'Mode anonyme activé : nom, photo et contacts floutés 🕶️':'Identité restaurée');
+    },
+    updateBudget(){
+      const doc=document.getElementById('cvDocument'); if(!doc) return;
+      const height=doc.scrollHeight;
+      const pct=Math.round((height/1123)*100);
+      const fill=document.getElementById('budgetFill');
+      if(fill){ fill.style.width=Math.min(pct,100)+'%'; fill.style.background=pct>100?'#ef4444':pct>88?'#f59e0b':'var(--accent)'; }
+      document.getElementById('budgetPct').textContent=Math.min(pct,999)+'%';
+      document.getElementById('budgetLabel').textContent=pct>100?'⚠ Déborde sur p.2 :':'Page 1 :';
+      document.getElementById('pageBreakLine').style.display=pct>100?'block':'none';
+      // Complétude
+      const score=AI.completeness();
+      const ring=document.getElementById('cring');
+      if(ring){ ring.style.setProperty('--cpct',score); document.getElementById('cringTxt').textContent=score; }
+      const wc=ResumeBuilder.fullText().split(/\s+/).filter(Boolean).length;
+      const wEl=document.getElementById('wordCount'); if(wEl) wEl.textContent=wc+' mots';
+      const sh=document.getElementById('summaryHint');
+      if(sh){ const n=(currentProfile.info.summary||'').length; sh.textContent=n?n+' caractères (idéal : 200–400)':''; }
+      this.applyZoom();
+    }
+  };
+
+  /* ══ THEME MANAGER ══ */
+  const THEMES=[
+    {id:'moderne',label:'🎨 Moderne'},{id:'minimaliste',label:'⬜ Minimaliste'},
+    {id:'corporate',label:'🏢 Corporate'},{id:'premium',label:'✨ Premium'},
+    {id:'tech',label:'💻 Tech'},{id:'etudiant',label:'🎓 Étudiant'},
+    {id:'creatif',label:'🌈 Créatif'},{id:'noir',label:'⚫ Noir Élégant'}
+  ];
+  const COLORS=[['blue','#2563eb','Bleu'],['indigo','#4f46e5','Indigo'],['purple','#7c3aed','Violet'],['teal','#0d9488','Teal'],['cyan','#0891b2','Cyan'],['green','#16a34a','Vert'],['forest','#166534','Forêt'],['amber','#d97706','Ambre'],['orange','#ea580c','Orange'],['red','#dc2626','Rouge'],['rose','#e11d48','Rose'],['bordeaux','#9f1239','Bordeaux'],['black','#1e293b','Noir']];
+  const FONTS=[['premium','DM Sans + Playfair — Premium'],['grotesk','Space Grotesk — Géométrique'],['moderne','Poppins — Moderne'],['elegant','Merriweather — Élégant'],['corporate','Source Serif — Corporate'],['tech','JetBrains Mono — Tech']];
+
+  const ThemeManager = {
+    setTheme(theme){ currentProfile.theme=theme; Storage.scheduleSave(); ResumeBuilder.render(); this.refreshPickers(); Notifications.show('Modèle « '+theme+' » appliqué','success',1600); },
+    setColor(color){
+      currentProfile.color=color; delete currentProfile.customColor;
+      document.documentElement.style.removeProperty('--accent');
+      document.documentElement.style.removeProperty('--accent-dark');
+      document.documentElement.style.removeProperty('--accent-light');
+      document.documentElement.style.removeProperty('--accent-soft');
+      document.documentElement.setAttribute('data-color',color);
+      Storage.scheduleSave(); ResumeBuilder.render(); this.refreshPickers();
+    },
+    setCustomColor(hex){
+      currentProfile.color='custom'; currentProfile.customColor=hex;
+      this.applyCustom(hex); Storage.scheduleSave(); ResumeBuilder.render(); this.refreshPickers();
+    },
+    applyCustom(hex){
+      const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+      const mix=(c,t,p)=>Math.round(c+(t-c)*p);
+      const toHex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+      const root=document.documentElement.style;
+      root.setProperty('--accent',hex);
+      root.setProperty('--accent-dark',toHex(mix(r,0,.25),mix(g,0,.25),mix(b,0,.25)));
+      root.setProperty('--accent-light',toHex(mix(r,255,.8),mix(g,255,.8),mix(b,255,.8)));
+      root.setProperty('--accent-soft',toHex(mix(r,255,.93),mix(g,255,.93),mix(b,255,.93)));
+    },
+    setFont(font){ currentProfile.font=font; document.documentElement.setAttribute('data-font',font); Storage.scheduleSave(); ResumeBuilder.render(); this.refreshPickers(); },
+    setAppTheme(t){ currentProfile.appTheme=t; document.documentElement.setAttribute('data-theme',t); Storage.scheduleSave(); },
+    toggle(){ const cur=document.documentElement.getAttribute('data-theme'); this.setAppTheme(cur==='dark'?'light':'dark'); },
+    setDensity(d){ currentProfile.density=d; this.applyLayoutVars(); Storage.scheduleSave(); document.querySelectorAll('#densitySeg button').forEach(b=>b.classList.toggle('active',b.dataset.d===d)); UI.updateBudget(); },
+    setFontScale(v){ currentProfile.fontScale=parseInt(v); document.getElementById('fontScaleVal').textContent=v; this.applyLayoutVars(); Storage.scheduleSave(); UI.updateBudget(); },
+    setLineHeight(v){ currentProfile.lineHeight=parseInt(v); document.getElementById('lineHVal').textContent=(v/10).toFixed(1); this.applyLayoutVars(); Storage.scheduleSave(); UI.updateBudget(); },
+    applyLayoutVars(){
+      const doc=document.getElementById('cvDocument'); if(!doc) return;
+      const dens={compact:{p:26,g:12},normal:{p:36,g:18},aere:{p:46,g:26}}[currentProfile.density||'normal'];
+      doc.style.setProperty('--cv-padding',dens.p+'px');
+      doc.style.setProperty('--cv-gap',dens.g+'px');
+      doc.style.setProperty('--cv-font-scale',(currentProfile.fontScale||100)/100);
+      doc.style.setProperty('--cv-line',(currentProfile.lineHeight||16)/10);
+      doc.style.setProperty('--photo-size',(currentProfile.photoSize||90)+'px');
+      doc.style.setProperty('--photo-x',currentProfile.photoX||0);
+      doc.style.setProperty('--photo-y',currentProfile.photoY||0);
+    },
+    refreshPickers(){
+      const tb=document.getElementById('themeButtons');
+      if(tb) tb.innerHTML=THEMES.map(t=>'<button class="btn btn-sm '+(currentProfile.theme===t.id?'btn-primary':'btn-secondary')+'" style="justify-content:flex-start" onclick="CVision.ThemeManager.setTheme(\''+t.id+'\')">'+t.label+'</button>').join('');
+      const cg=document.getElementById('colorGrid');
+      if(cg) cg.innerHTML=COLORS.map(c=>'<div class="color-swatch'+(currentProfile.color===c[0]?' active':'')+'" style="background:'+c[1]+'" data-tooltip="'+c[2]+'" onclick="CVision.ThemeManager.setColor(\''+c[0]+'\')"></div>').join('');
+      const fb=document.getElementById('fontButtons');
+      if(fb) fb.innerHTML=FONTS.map(f=>'<button class="btn btn-sm '+(currentProfile.font===f[0]?'btn-primary':'btn-secondary')+'" style="justify-content:flex-start" onclick="CVision.ThemeManager.setFont(\''+f[0]+'\')">'+f[1]+'</button>').join('');
+    }
+  };
+
+  /* ══ SMART-FIT ══ */
+  const SmartFit = {
+    adjust(){
+      const doc=document.getElementById('cvDocument'); if(!doc) return;
+      if(doc.scrollHeight<=1125){ Notifications.show('Votre CV tient déjà sur une page 👍','success'); return; }
+      let scale=currentProfile.fontScale||100, lh=currentProfile.lineHeight||16, dens=currentProfile.density;
+      if(dens!=='compact'){ ThemeManager.setDensity('compact'); }
+      let loop=0;
+      while(doc.scrollHeight>1125 && loop<14){
+        if(scale>82) scale-=2; else if(lh>13) lh-=1; else break;
+        currentProfile.fontScale=scale; currentProfile.lineHeight=lh;
+        ThemeManager.applyLayoutVars(); loop++;
+      }
+      UI.syncFromProfile(); Storage.scheduleSave(); UI.updateBudget();
+      Notifications.show(doc.scrollHeight<=1125?'Smart-Fit : tout tient sur 1 page ✓':'Smart-Fit au maximum — pensez à raccourcir une description.', doc.scrollHeight<=1125?'success':'warning');
+    },
+    reset(){
+      currentProfile.density='normal'; currentProfile.fontScale=100; currentProfile.lineHeight=16;
+      ThemeManager.applyLayoutVars(); UI.syncFromProfile(); Storage.scheduleSave(); UI.updateBudget();
+      Notifications.show('Mise en page réinitialisée');
+    }
+  };
+
+  /* ══ RESUME BUILDER ══ */
+  const ResumeBuilder = {
+    update(input){
+      const f=input.dataset.field; if(!f||!currentProfile) return;
+      currentProfile.info[f]=input.value; Storage.scheduleSave(); this.render();
+      AI.renderInlineCoach();
+    },
+    handlePhoto(input){
+      const file=input.files[0]; if(!file) return;
+      if(file.size>3*1024*1024){ Notifications.show('Image trop lourde (max 3 Mo)','error'); return; }
+      const r=new FileReader();
+      r.onload=e=>{ currentProfile.photoData=e.target.result; Storage.scheduleSave(); UI.syncFromProfile(); this.render(); Notifications.show('Photo ajoutée ✓','success'); };
+      r.readAsDataURL(file);
+    },
+    removePhoto(){ currentProfile.photoData=null; Storage.scheduleSave(); UI.syncFromProfile(); this.render(); },
+    setPhotoShape(s){ currentProfile.photoShape=s; Storage.scheduleSave(); this.render(); },
+    setPhotoDimension(t,v){
+      if(t==='size') currentProfile.photoSize=parseInt(v);
+      if(t==='x') currentProfile.photoX=parseInt(v);
+      if(t==='y') currentProfile.photoY=parseInt(v);
+      Storage.scheduleSave(); this.render();
+    },
+    photoHTML(){
+      if(!currentProfile.photoData) return '';
+      const br=currentProfile.photoShape==='square'?'10px':'50%';
+      const sz=(currentProfile.photoSize||90);
+      return '<div class="cv-photo-wrap" style="border-radius:'+br+';width:'+sz+'px;height:'+sz+'px">'+
+        '<img src="'+currentProfile.photoData+'" alt="" style="width:100%;height:100%;object-fit:cover;object-position:calc(50% + '+(currentProfile.photoX||0)+'px) calc(50% + '+(currentProfile.photoY||0)+'px);border-radius:'+br+'"/></div>';
+    },
+    contactItems(){
+      const i=currentProfile.info; let h='';
+      const icon=n=>'<i data-lucide="'+n+'"></i>';
+      if(i.email) h+='<div class="cv-contact-item">'+icon('mail')+'<span>'+esc(i.email)+'</span></div>';
+      if(i.phone) h+='<div class="cv-contact-item">'+icon('phone')+'<span>'+esc(i.phone)+'</span></div>';
+      if(i.address) h+='<div class="cv-contact-item">'+icon('map-pin')+'<span>'+esc(i.address)+'</span></div>';
+      if(i.linkedin) h+='<div class="cv-contact-item">'+icon('linkedin')+'<span>'+esc(i.linkedin)+'</span></div>';
+      if(i.github) h+='<div class="cv-contact-item">'+icon('github')+'<span>'+esc(i.github)+'</span></div>';
+      if(i.website) h+='<div class="cv-contact-item">'+icon('globe')+'<span>'+esc(i.website)+'</span></div>';
+      if(i.driving) h+='<div class="cv-contact-item">'+icon('car')+'<span>'+esc(i.driving)+'</span></div>';
+      if(i.nationality) h+='<div class="cv-contact-item">'+icon('flag')+'<span>'+esc(i.nationality)+'</span></div>';
+      if(i.birthdate) h+='<div class="cv-contact-item">'+icon('cake')+'<span>'+esc(i.birthdate)+'</span></div>';
+      return h;
+    },
+    loopExp(){
+      return (currentProfile.experiences||[]).map(e=>'<div class="cv-exp-item">'+
+        '<div class="cv-exp-head"><div><div class="cv-exp-title">'+esc(e.title||'Poste')+'</div>'+
+        '<div class="cv-exp-company">'+esc(e.company||'')+(e.location?' · '+esc(e.location):'')+'</div></div>'+
+        '<div class="cv-exp-date">'+esc(e.startDate||'')+(e.startDate||e.endDate?' — ':'')+esc(e.endDate||'Présent')+'</div></div>'+
+        (e.description?'<div class="cv-exp-desc">'+esc(e.description).replace(/\n/g,'<br>')+'</div>':'')+'</div>').join('');
+    },
+    loopEdu(){
+      return (currentProfile.education||[]).map(e=>'<div class="cv-edu-item">'+
+        '<div class="cv-edu-degree">'+esc(e.degree||'Diplôme')+'</div>'+
+        '<div class="cv-edu-school">'+esc(e.school||'')+(e.mention?' — '+esc(e.mention):'')+'</div>'+
+        '<div class="cv-edu-date">'+esc(e.startDate||'')+(e.startDate||e.endDate?' — ':'')+esc(e.endDate||'')+'</div>'+
+        (e.description?'<div class="cv-edu-desc">'+esc(e.description)+'</div>':'')+'</div>').join('');
+    },
+    loopSkills(){
+      const style=currentProfile.skillStyle||'bars';
+      if(style==='tags') return '<div class="cv-interest-tags">'+(currentProfile.skills||[]).map(s=>'<span class="cv-tech-tag">'+esc(s.name||'')+'</span>').join('')+'</div>';
+      if(style==='list') return (currentProfile.skills||[]).map(s=>'<div class="cv-skill-bar"><span class="cv-skill-name">• '+esc(s.name||'')+'</span></div>').join('');
+      if(style==='dots') return (currentProfile.skills||[]).map(s=>{
+        const lvl=Math.round((s.level||75)/20); let dots='';
+        for(let d=1;d<=5;d++) dots+='<span class="cv-dot'+(d<=lvl?' on':'')+'"></span>';
+        return '<div class="cv-skill-bar cv-skill-dots"><span class="cv-skill-name">'+esc(s.name||'')+'</span><span class="cv-dots">'+dots+'</span></div>';
+      }).join('');
+      return (currentProfile.skills||[]).map(s=>'<div class="cv-skill-bar"><div class="cv-skill-name">'+esc(s.name||'Compétence')+'</div><div class="cv-skill-track"><div class="cv-skill-fill" style="width:'+(s.level||75)+'%"></div></div></div>').join('');
+    },
+    loopLangs(){ return (currentProfile.languages||[]).map(l=>'<div class="cv-lang-item"><span>'+esc(l.name||'Langue')+'</span><small>'+esc(l.level||'')+'</small></div>').join(''); },
+    loopCerts(){ return (currentProfile.certifications||[]).map(c=>'<div class="cv-cert-item">'+esc(c.name||'')+(c.org?' — '+esc(c.org):'')+(c.year?' ('+esc(c.year)+')':'')+'</div>').join(''); },
+    loopProjects(){
+      return (currentProfile.projects||[]).map(p=>'<div class="cv-project-item"><div class="cv-project-name">'+esc(p.name||'Projet')+(p.link?' · <span class="cv-project-link">'+esc(p.link)+'</span>':'')+'</div>'+
+        (p.description?'<div class="cv-project-desc">'+esc(p.description)+'</div>':'')+
+        '<div class="cv-project-tech">'+String(p.technologies||'').split(',').map(t=>t.trim()?'<span class="cv-tech-tag">'+esc(t.trim())+'</span>':'').join('')+'</div></div>').join('');
+    },
+    loopInterests(){ return '<div class="cv-interest-tags">'+(currentProfile.interests||[]).map(i=>'<span class="cv-interest-tag">'+esc(i.name||'')+'</span>').join('')+'</div>'; },
+    loopRefs(){ return (currentProfile.references||[]).map(r=>'<div class="cv-ref-item"><span class="cv-ref-name">'+esc(r.name||'')+'</span>'+(r.detail?' — <span class="cv-ref-detail">'+esc(r.detail)+'</span>':'')+'</div>').join(''); },
+    loopCustom(cs){ return '<div class="cv-summary">'+esc(cs.content||'').replace(/\n/g,'<br>')+'</div>'; },
+
+    orderedSections(){
+      const order=currentProfile.sections||[];
+      return order.filter(s=>s.visible).map(s=>{
+        if(s.id.startsWith('custom_')){
+          const cs=(currentProfile.customSections||[]).find(c=>c.id===s.id);
+          return cs?{id:s.id,title:s.title||cs.title,custom:cs}:null;
+        }
+        return {id:s.id,title:s.title};
+      }).filter(Boolean);
+    },
+    sectionHasContent(id){
+      const p=currentProfile;
+      switch(id){
+        case 'summary': return !!p.info.summary;
+        case 'experiences': return (p.experiences||[]).length>0;
+        case 'education': return (p.education||[]).length>0;
+        case 'skills': return (p.skills||[]).length>0;
+        case 'languages': return (p.languages||[]).length>0;
+        case 'certifications': return (p.certifications||[]).length>0;
+        case 'projects': return (p.projects||[]).length>0;
+        case 'interests': return (p.interests||[]).length>0;
+        case 'references': return (p.references||[]).length>0;
+        default: return id.startsWith('custom_');
+      }
+    },
+    sectionBody(id,cs){
+      switch(id){
+        case 'summary': return '<div class="cv-summary">'+esc(currentProfile.info.summary||'').replace(/\n/g,'<br>')+'</div>';
+        case 'experiences': return this.loopExp();
+        case 'education': return this.loopEdu();
+        case 'skills': return this.loopSkills();
+        case 'languages': return this.loopLangs();
+        case 'certifications': return this.loopCerts();
+        case 'projects': return this.loopProjects();
+        case 'interests': return this.loopInterests();
+        case 'references': return this.loopRefs();
+        default: return cs?this.loopCustom(cs):'';
+      }
+    },
+
+    render(){
+      const doc=document.getElementById('cvDocument'); if(!doc||!currentProfile) return;
+      const theme=currentProfile.theme||'moderne';
+      doc.className='cv-document theme-'+theme;
+      ThemeManager.applyLayoutVars();
+      const i=currentProfile.info;
+      const fullName=(esc(i.firstName||'')+' '+esc(i.lastName||'')).trim()||'Votre Nom';
+      const secs=this.orderedSections().filter(s=>this.sectionHasContent(s.id));
+      const SIDE=['skills','languages','certifications','interests'];
+      const side=secs.filter(s=>SIDE.includes(s.id));
+      const main=secs.filter(s=>!SIDE.includes(s.id));
+      const st=(t)=>'<div class="cv-section-title">'+esc(t)+'</div>';
+      const sts=(t)=>'<div class="cv-section-title-sidebar">'+esc(t)+'</div>';
+      const mainHTML=main.map(s=>st(s.title)+this.sectionBody(s.id,s.custom)).join('');
+      const sideHTML=side.map(s=>sts(s.title)+this.sectionBody(s.id,s.custom)).join('');
+      const sideHTML2=side.map(s=>st(s.title)+this.sectionBody(s.id,s.custom)).join('');
+
+      const renderers={
+        moderne:()=> '<div class="cv-sidebar-col">'+this.photoHTML()+
+          '<div class="cv-name">'+fullName+'</div><div class="cv-stitle">'+esc(i.jobTitle||'')+'</div>'+
+          sts('Contact')+this.contactItems()+sideHTML+'</div>'+
+          '<div class="cv-main-col">'+mainHTML+'</div>',
+        minimaliste:()=> '<div class="cv-head-row"><div><div class="cv-name">'+fullName+'</div>'+
+          '<div class="cv-stitle">'+esc(i.jobTitle||'')+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div></div>'+this.photoHTML()+'</div>'+
+          '<div class="cv-two"><div>'+mainHTML+'</div><div>'+sideHTML2+'</div></div>',
+        corporate:()=> '<div class="cv-top-bar">'+
+          '<div class="cv-top-flex"><div><div class="cv-name">'+fullName+'</div>'+
+          '<div class="cv-stitle">'+esc(i.jobTitle||'')+'</div></div>'+this.photoHTML()+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div></div>'+
+          '<div class="cv-body-pad"><div class="cv-two">'+
+          '<div>'+mainHTML+'</div><div>'+sideHTML2+'</div></div></div>',
+        premium:()=> '<div class="cv-head-center">'+this.photoHTML()+
+          '<div class="cv-name">'+fullName+'</div><div class="cv-stitle">'+esc(i.jobTitle||'')+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div><div class="cv-topline"></div></div>'+
+          mainHTML+sideHTML2,
+        tech:()=> '<div class="cv-term-head"><span class="cv-prompt">$</span> whoami</div>'+
+          '<div class="cv-head-row">'+this.photoHTML()+'<div><div class="cv-name">'+fullName+'</div>'+
+          '<div class="cv-stitle">// '+esc(i.jobTitle||'')+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div></div></div>'+
+          mainHTML+sideHTML2,
+        etudiant:()=> '<div class="cv-head-row"><div><div class="cv-name">'+fullName+'</div>'+
+          '<div class="cv-stitle">'+esc(i.jobTitle||'')+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div></div>'+this.photoHTML()+'</div>'+
+          '<div class="cv-two"><div>'+mainHTML+'</div><div>'+sideHTML2+'</div></div>',
+        creatif:()=> '<div class="cv-grad-head"><div class="cv-head-flex">'+this.photoHTML()+
+          '<div><div class="cv-name">'+fullName+'</div><div class="cv-stitle">'+esc(i.jobTitle||'')+'</div></div></div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div></div>'+
+          '<div class="cv-body-pad"><div class="cv-two"><div>'+mainHTML+'</div><div>'+sideHTML2+'</div></div></div>',
+        noir:()=> '<div class="cv-head-row"><div><div class="cv-name">'+fullName+'</div>'+
+          '<div class="cv-stitle">'+esc(i.jobTitle||'')+'</div></div>'+this.photoHTML()+'</div>'+
+          '<div class="cv-contact-row">'+this.contactItems()+'</div><div class="cv-topline"></div>'+
+          mainHTML+sideHTML2
+      };
+      doc.innerHTML=(renderers[theme]||renderers.moderne)();
+      if(isAnonymous) doc.querySelectorAll('.cv-name,.cv-photo-wrap,.cv-contact-item').forEach(el=>el.classList.add('anon-blur'));
+      if(window.lucide) lucide.createIcons({attrs:{width:12,height:12}});
+      UI.updateBudget();
+    },
+
+    /* ── Gestionnaire de sections (panneau) ── */
+    renderSectionManager(){
+      const c=document.getElementById('sectionsContainer'); if(!c||!currentProfile) return;
+      const secs=currentProfile.sections||[];
+      c.innerHTML=secs.map((s,idx)=>{
+        const def=SECTION_DEFS[s.id]||{icon:'puzzle',label:s.title};
+        const isCustom=s.id.startsWith('custom_');
+        return '<div class="sidebar-section" data-sid="'+s.id+'">'+
+        '<div class="sidebar-section-header" onclick="CVision.UI.toggleSection(this)">'+
+          '<div class="sidebar-section-title"><i data-lucide="'+def.icon+'" style="width:14px;height:14px"></i> <span>'+esc(s.title)+'</span></div>'+
+          '<div style="display:flex;align-items:center;gap:2px" onclick="event.stopPropagation()">'+
+            '<button class="btn-icon sm" '+(idx===0?'disabled style="opacity:.3"':'')+' onclick="CVision.ResumeBuilder.moveSection('+idx+',-1)" data-tooltip="Monter"><i data-lucide="chevron-up" style="width:13px;height:13px"></i></button>'+
+            '<button class="btn-icon sm" '+(idx===secs.length-1?'disabled style="opacity:.3"':'')+' onclick="CVision.ResumeBuilder.moveSection('+idx+',1)" data-tooltip="Descendre"><i data-lucide="chevron-down" style="width:13px;height:13px"></i></button>'+
+            '<button class="btn-icon sm" onclick="CVision.ResumeBuilder.toggleSectionVisible('+idx+')" data-tooltip="'+(s.visible?'Masquer':'Afficher')+'"><i data-lucide="'+(s.visible?'eye':'eye-off')+'" style="width:13px;height:13px;'+(s.visible?'':'color:#ef4444')+'"></i></button>'+
+          '</div></div>'+
+        '<div class="sidebar-section-body collapsed">'+
+          '<div class="form-group"><label class="form-label">Titre affiché</label><input class="form-control" value="'+esc(s.title)+'" oninput="CVision.ResumeBuilder.renameSection('+idx+',this.value)"/></div>'+
+          this.sectionEditor(s.id)+
+          (isCustom?'<button class="btn btn-sm btn-danger w-full" style="margin-top:6px" onclick="CVision.ResumeBuilder.removeCustomSection(\''+s.id+'\')">Supprimer cette section</button>':'')+
+        '</div></div>';
+      }).join('');
+      if(window.lucide) lucide.createIcons();
+    },
+    sectionEditor(id){
+      switch(id){
+        case 'summary': return '<p style="font-size:.74rem;color:var(--text2)">Le résumé se modifie dans l\'onglet Profil.</p>';
+        case 'experiences': return '<div id="expList">'+this.itemsEditor('experiences')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'experiences\')"><i data-lucide="plus"></i> Ajouter une expérience</button>';
+        case 'education': return '<div id="eduList">'+this.itemsEditor('education')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'education\')"><i data-lucide="plus"></i> Ajouter une formation</button>';
+        case 'skills': return '<div class="form-group"><label class="form-label">Style d\'affichage</label><div class="seg" style="display:flex;gap:4px;flex-wrap:wrap">'+
+          ['bars|Barres','dots|Points','tags|Badges','list|Liste'].map(o=>{const p=o.split('|');return '<button class="btn btn-xs '+((currentProfile.skillStyle||'bars')===p[0]?'btn-primary':'btn-secondary')+'" onclick="CVision.ResumeBuilder.setSkillStyle(\''+p[0]+'\')">'+p[1]+'</button>';}).join('')+
+          '</div></div><div id="skillsList">'+this.itemsEditor('skills')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'skills\')"><i data-lucide="plus"></i> Ajouter une compétence</button>';
+        case 'languages': return '<div id="langsList">'+this.itemsEditor('languages')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'languages\')"><i data-lucide="plus"></i> Ajouter une langue</button>';
+        case 'certifications': return '<div id="certsList">'+this.itemsEditor('certifications')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'certifications\')"><i data-lucide="plus"></i> Ajouter</button>';
+        case 'projects': return '<div id="projectsList">'+this.itemsEditor('projects')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'projects\')"><i data-lucide="plus"></i> Ajouter un projet</button>';
+        case 'interests': return '<div id="interestsList">'+this.itemsEditor('interests')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'interests\')"><i data-lucide="plus"></i> Ajouter</button>';
+        case 'references': return '<div id="refsList">'+this.itemsEditor('references')+'</div><button class="btn btn-secondary btn-sm w-full" onclick="CVision.ResumeBuilder.addItem(\'references\')"><i data-lucide="plus"></i> Ajouter</button>';
+        default: {
+          const cs=(currentProfile.customSections||[]).find(c=>c.id===id);
+          return '<div class="form-group"><label class="form-label">Contenu</label><textarea class="form-control" rows="4" oninput="CVision.ResumeBuilder.updateCustomContent(\''+id+'\',this.value)">'+esc(cs?cs.content:'')+'</textarea></div>';
+        }
+      }
+    },
+    itemsEditor(arr){
+      const items=currentProfile[arr]||[];
+      const FG=(label,html)=>'<div class="form-group"><label class="form-label">'+label+'</label>'+html+'</div>';
+      const inp=(i,f,ph,val,type)=>'<input class="form-control" type="'+(type||'text')+'" value="'+esc(val||'')+'" placeholder="'+ph+'" oninput="CVision.ResumeBuilder.updateItem(\''+arr+'\','+i+',\''+f+'\',this.value)"/>';
+      const ta=(i,f,ph,val,rows)=>'<textarea class="form-control" rows="'+(rows||3)+'" placeholder="'+ph+'" oninput="CVision.ResumeBuilder.updateItem(\''+arr+'\','+i+',\''+f+'\',this.value)">'+esc(val||'')+'</textarea>';
+      const head=(i,label)=>'<div class="dynamic-item-header"><span class="dynamic-item-title">'+label+' #'+(i+1)+'</span><div>'+
+        (i>0?'<button class="btn-icon sm" onclick="CVision.ResumeBuilder.moveItem(\''+arr+'\','+i+',-1)"><i data-lucide="chevron-up" style="width:12px;height:12px"></i></button>':'')+
+        '<button class="btn-icon sm" onclick="CVision.ResumeBuilder.removeItem(\''+arr+'\','+i+')"><i data-lucide="trash-2" style="width:12px;height:12px;color:#ef4444"></i></button></div></div>';
+      return items.map((e,i)=>{
+        let inner='';
+        if(arr==='experiences') inner=head(i,'Poste')+FG('Intitulé du poste',inp(i,'title','Développeuse Full Stack',e.title))+FG('Entreprise',inp(i,'company','Acme Corp',e.company))+FG('Lieu',inp(i,'location','Paris',e.location))+'<div class="form-row">'+FG('Début',inp(i,'startDate','2022',e.startDate))+FG('Fin',inp(i,'endDate','Présent',e.endDate))+'</div>'+FG('Description (1 mission par ligne)',ta(i,'description','• Réalisation de…',e.description,4))+
+          '<button class="btn btn-xs btn-secondary" onclick="CVision.AI.improveOne(\''+arr+'\','+i+')">✨ Améliorer avec l\'IA</button>';
+        else if(arr==='education') inner=head(i,'Diplôme')+FG('Diplôme',inp(i,'degree','Master Informatique',e.degree))+FG('Établissement',inp(i,'school','Université Paris-Saclay',e.school))+'<div class="form-row">'+FG('Début',inp(i,'startDate','2019',e.startDate))+FG('Fin',inp(i,'endDate','2021',e.endDate))+'</div>'+FG('Mention / détails',inp(i,'mention','Mention Bien',e.mention));
+        else if(arr==='skills') inner=head(i,'Compétence')+inp(i,'name','Ex : JavaScript',e.name)+'<input type="range" min="10" max="100" step="5" value="'+(e.level||75)+'" style="width:100%;margin-top:8px;accent-color:var(--accent)" oninput="CVision.ResumeBuilder.updateItem(\''+arr+'\','+i+',\'level\',parseInt(this.value))"/><div style="font-size:.7rem;color:var(--text3);text-align:right">'+(e.level||75)+'%</div>';
+        else if(arr==='languages') inner=head(i,'Langue')+'<div class="form-row">'+FG('Langue',inp(i,'name','Anglais',e.name))+FG('Niveau',inp(i,'level','C1 / Courant',e.level))+'</div>';
+        else if(arr==='certifications') inner=head(i,'Certification')+FG('Nom',inp(i,'name','AWS Solutions Architect',e.name))+'<div class="form-row">'+FG('Organisme',inp(i,'org','Amazon',e.org))+FG('Année',inp(i,'year','2025',e.year))+'</div>';
+        else if(arr==='projects') inner=head(i,'Projet')+FG('Nom',inp(i,'name','Application mobile',e.name))+FG('Description',ta(i,'description','En une phrase, l\'impact du projet…',e.description,2))+FG('Technologies (virgules)',inp(i,'technologies','React, Node.js',e.technologies))+FG('Lien',inp(i,'link','github.com/…',e.link));
+        else if(arr==='interests') inner=head(i,'Intérêt')+inp(i,'name','Ex : Photographie',e.name);
+        else if(arr==='references') inner=head(i,'Référence')+FG('Nom',inp(i,'name','Marie Martin',e.name))+FG('Coordonnées / poste',inp(i,'detail','Directrice — marie@acme.fr',e.detail));
+        return '<div class="dynamic-item">'+inner+'</div>';
+      }).join('');
+    },
+    newItemFor(arr){
+      switch(arr){
+        case 'experiences': return {title:'',company:'',location:'',startDate:'',endDate:'',description:''};
+        case 'education': return {degree:'',school:'',startDate:'',endDate:'',mention:''};
+        case 'skills': return {name:'',level:75};
+        case 'languages': return {name:'',level:''};
+        case 'certifications': return {name:'',org:'',year:''};
+        case 'projects': return {name:'',description:'',technologies:'',link:''};
+        case 'interests': return {name:''};
+        case 'references': return {name:'',detail:''};
+        default: return {};
+      }
+    },
+    addItem(arr){ (currentProfile[arr]=currentProfile[arr]||[]).push(this.newItemFor(arr)); Storage.scheduleSave(); this.renderSectionManager(); this.openSectionBody(arr); this.render(); AI.renderInlineCoach(); },
+    removeItem(arr,idx){ currentProfile[arr].splice(idx,1); Storage.scheduleSave(); this.renderSectionManager(); this.openSectionBody(arr); this.render(); AI.renderInlineCoach(); },
+    moveItem(arr,idx,dir){ const a=currentProfile[arr]; const j=idx+dir; if(j<0||j>=a.length) return; [a[idx],a[j]]=[a[j],a[idx]]; Storage.scheduleSave(); this.renderSectionManager(); this.openSectionBody(arr); this.render(); },
+    updateItem(arr,idx,field,val){ currentProfile[arr][idx][field]=val; Storage.scheduleSave(); this.render(); },
+    setSkillStyle(s){ currentProfile.skillStyle=s; Storage.scheduleSave(); this.renderSectionManager(); this.openSectionBody('skills'); this.render(); },
+    openSectionBody(arrOrId){
+      const map={experiences:'experiences',education:'education',skills:'skills',languages:'languages',certifications:'certifications',projects:'projects',interests:'interests',references:'references'};
+      const sid=map[arrOrId]||arrOrId;
+      const el=document.querySelector('.sidebar-section[data-sid="'+sid+'"] .sidebar-section-body');
+      if(el) el.classList.remove('collapsed');
+    },
+    moveSection(idx,dir){
+      const s=currentProfile.sections; const j=idx+dir; if(j<0||j>=s.length) return;
+      [s[idx],s[j]]=[s[j],s[idx]]; Storage.scheduleSave(); this.renderSectionManager(); this.render();
+    },
+    toggleSectionVisible(idx){
+      currentProfile.sections[idx].visible=!currentProfile.sections[idx].visible;
+      Storage.scheduleSave(); this.renderSectionManager(); this.render();
+    },
+    renameSection(idx,val){ currentProfile.sections[idx].title=val; Storage.scheduleSave(); this.render(); },
+    addCustomSection(){
+      const title=prompt('Nom de la nouvelle section :','Bénévolat'); if(!title) return;
+      const id='custom_'+Date.now();
+      (currentProfile.customSections=currentProfile.customSections||[]).push({id,title,content:''});
+      currentProfile.sections.push({id,title,visible:true});
+      Storage.scheduleSave(); this.renderSectionManager(); this.render();
+      Notifications.show('Section "'+title+'" créée ✓','success');
+    },
+    removeCustomSection(id){
+      currentProfile.customSections=(currentProfile.customSections||[]).filter(c=>c.id!==id);
+      currentProfile.sections=currentProfile.sections.filter(s=>s.id!==id);
+      Storage.scheduleSave(); this.renderSectionManager(); this.render();
+    },
+    updateCustomContent(id,val){
+      const cs=(currentProfile.customSections||[]).find(c=>c.id===id);
+      if(cs){ cs.content=val; Storage.scheduleSave(); this.render(); }
+    },
+    fullText(){
+      const p=currentProfile; const parts=[];
+      Object.values(p.info||{}).forEach(v=>v&&parts.push(v));
+      (p.experiences||[]).forEach(e=>parts.push(e.title,e.company,e.description));
+      (p.education||[]).forEach(e=>parts.push(e.degree,e.school,e.mention));
+      (p.skills||[]).forEach(s=>parts.push(s.name));
+      (p.languages||[]).forEach(l=>parts.push(l.name,l.level));
+      (p.certifications||[]).forEach(c=>parts.push(c.name,c.org));
+      (p.projects||[]).forEach(pr=>parts.push(pr.name,pr.description,pr.technologies));
+      (p.interests||[]).forEach(it=>parts.push(it.name));
+      (p.customSections||[]).forEach(cs=>parts.push(cs.title,cs.content));
+      return parts.filter(Boolean).join(' ');
+    },
+    loadExample(){
+      const p=currentProfile;
+      p.info={firstName:'Camille',lastName:'Laurent',jobTitle:'Cheffe de Projet Digital',
+        summary:'Cheffe de projet digital avec 6 ans d\'expérience en pilotage de produits web et mobiles. J\'ai livré 12 projets majeurs en respectant 100% des délais, en coordonnant des équipes de 3 à 10 personnes. Spécialiste des méthodes agiles et passionnée par l\'expérience utilisateur.',
+        email:'camille.laurent@email.fr',phone:'+33 6 12 34 56 78',address:'Lyon, France',
+        website:'camillelaurent.fr',linkedin:'linkedin.com/in/camille-laurent',github:'',
+        nationality:'',birthdate:'',driving:'Permis B'};
+      p.experiences=[
+        {title:'Cheffe de Projet Digital Senior',company:'Novatech',location:'Lyon',startDate:'2022',endDate:'Présent',description:'• Pilotage de 5 refontes de sites e-commerce générant +35% de conversion\n• Management d\'une équipe de 8 personnes (devs, designers, QA)\n• Réduction de 25% des délais de livraison grâce à l\'automatisation des process'},
+        {title:'Cheffe de Projet Web',company:'Agence Pixel',location:'Lyon',startDate:'2019',endDate:'2022',description:'• Gestion simultanée de 10 comptes clients (budget total 800 K€)\n• Mise en place de la méthode Scrum, +40% de vélocité d\'équipe\n• Taux de satisfaction client de 96% sur 3 ans'},
+        {title:'Assistante Chef de Projet',company:'StartupLab',location:'Paris',startDate:'2018',endDate:'2019',description:'• Coordination de 3 lancements produits\n• Création de tableaux de bord de suivi adoptés par toute l\'équipe'}];
+      p.education=[
+        {degree:'Master Management de Projets Digitaux',school:'IAE Lyon',startDate:'2016',endDate:'2018',mention:'Mention Très Bien'},
+        {degree:'Licence Information-Communication',school:'Université Lumière Lyon 2',startDate:'2013',endDate:'2016',mention:''}];
+      p.skills=[{name:'Gestion de projet Agile / Scrum',level:95},{name:'Jira / Notion / Asana',level:90},{name:'Pilotage budgétaire',level:85},{name:'UX / Design Thinking',level:80},{name:'SEO & Analytics',level:75},{name:'HTML / CSS (bases)',level:60}];
+      p.languages=[{name:'Français',level:'Langue maternelle'},{name:'Anglais',level:'C1 — Courant'},{name:'Espagnol',level:'B1 — Intermédiaire'}];
+      p.certifications=[{name:'PSM I — Professional Scrum Master',org:'Scrum.org',year:'2023'},{name:'Google Analytics 4',org:'Google',year:'2024'}];
+      p.projects=[{name:'Refonte app mobile bancaire',description:'Refonte complète de l\'app (500 000 utilisateurs), note App Store passée de 3,2 à 4,6.',technologies:'Figma, Jira, Scrum',link:''}];
+      p.interests=[{name:'Course à pied (semi-marathon)'},{name:'Photographie'},{name:'Bénévolat associatif'}];
+      p.references=[];
+      Storage.scheduleSave(); UI.syncFromProfile(); this.renderSectionManager(); this.render(); AI.renderInlineCoach();
+      Notifications.show('Exemple chargé — remplacez par vos informations !','success');
+    }
+  };
+
+  /* ══ COACH IA LOCAL ══ */
+  const AI = {
+    WEAK_VERBS:['fait','faire','aidé','participé','travaillé','géré des choses','occupé de','chargé de','responsable de'],
+    completeness(){
+      const p=currentProfile; let score=0;
+      if(p.info.firstName&&p.info.lastName) score+=10;
+      if(p.info.jobTitle) score+=10;
+      if(p.info.email) score+=8;
+      if(p.info.phone) score+=6;
+      if(p.info.summary&&p.info.summary.length>60) score+=14; else if(p.info.summary) score+=7;
+      if((p.experiences||[]).length>=2) score+=18; else if((p.experiences||[]).length===1) score+=10;
+      if((p.education||[]).length) score+=10;
+      if((p.skills||[]).length>=4) score+=10; else if((p.skills||[]).length) score+=5;
+      if((p.languages||[]).length) score+=6;
+      if(p.photoData) score+=4;
+      if((p.projects||[]).length||(p.certifications||[]).length) score+=4;
+      return Math.min(score,100);
+    },
+    audit(){
+      const p=currentProfile, out=[];
+      const add=(level,text,action)=>out.push({level,text,action});
+      if(!p.info.email) add('bad','Email manquant — indispensable pour être recontacté·e.');
+      if(!p.info.phone) add('warn','Pas de numéro de téléphone : beaucoup de recruteurs appellent directement.');
+      if(!p.info.jobTitle) add('bad','Ajoutez un titre de poste clair sous votre nom (ex : "Développeuse Full Stack").');
+      if(!p.info.summary) add('bad','Aucun résumé professionnel. C\'est la 1ère chose lue par un recruteur.','summary');
+      else if(p.info.summary.length<60) add('warn','Votre résumé est très court : visez 2-3 phrases avec votre expertise et une réalisation chiffrée.','summary');
+      else if(p.info.summary.length>500) add('warn','Résumé trop long (>500 caractères) : un recruteur lit un CV en 30 secondes.');
+      const exps=p.experiences||[];
+      if(!exps.length) add('bad','Aucune expérience listée. Stages, alternances et projets comptent aussi !');
+      else{
+        if(exps.length===1) add('warn','Une seule expérience : ajoutez stages, missions ou bénévolat si possible.');
+        const noDesc=exps.filter(e=>!e.description||e.description.length<30).length;
+        if(noDesc) add('warn',noDesc+' expérience(s) sans description détaillée. Décrivez vos missions et résultats.');
+        const allText=exps.map(e=>e.description||'').join(' ').toLowerCase();
+        const hasNumbers=/\d/.test(allText);
+        if(allText.length>50&&!hasNumbers) add('warn','Aucun chiffre dans vos descriptions ! Quantifiez : "+30% de ventes", "équipe de 5", "budget 50 K€"…');
+        const weak=this.WEAK_VERBS.filter(v=>allText.includes(v));
+        if(weak.length) add('warn','Verbes faibles détectés ("'+weak.slice(0,3).join('", "')+'"). Préférez : piloté, conçu, optimisé, déployé…','verbs');
+      }
+      if(!(p.skills||[]).length) add('bad','Section compétences vide — c\'est ce que scannent les ATS en priorité.');
+      else if((p.skills||[]).length<4) add('warn','Moins de 4 compétences listées : visez 6 à 10 compétences clés.');
+      if(!(p.languages||[]).length) add('ok','Pensez à ajouter vos langues (même "Anglais — B1") : souvent un critère de tri.');
+      if(!(p.education||[]).length) add('warn','Aucune formation renseignée.');
+      if(!(p.projects||[]).length&&!(p.certifications||[]).length) add('ok','Astuce : un projet ou une certification renforce fortement la crédibilité.');
+      if(!out.length) add('ok','Excellent ! Votre CV coche toutes les cases structurelles. ✓');
+      return out;
+    },
+    renderInlineCoach(){
+      const c=document.getElementById('coachInline'); if(!c||!currentProfile) return;
+      const score=this.completeness();
+      const items=this.audit().slice(0,4);
+      const color=score>=80?'#22c55e':score>=50?'#f59e0b':'#ef4444';
+      c.innerHTML='<div class="coach-card"><div class="coach-score"><div class="coach-ring" style="--p:'+score+';--c:'+color+'"><span>'+score+'</span></div>'+
+        '<div><div style="font-weight:700;font-size:.85rem">Score du CV</div><div style="font-size:.72rem;color:var(--text2)">Coach IA — analyse en direct</div></div></div>'+
+        items.map(it=>'<div class="coach-item '+it.level+'"><span class="coach-dot"></span><span>'+it.text+'</span></div>').join('')+
+        '<button class="btn btn-sm btn-primary w-full" style="margin-top:8px" onclick="CVision.AI.openWithAudit()">✨ Coach complet + suggestions</button></div>';
+    },
+    openWithAudit(){
+      UI.openModal('aiModal');
+      const chat=document.getElementById('aiChat');
+      const items=this.audit();
+      const score=this.completeness();
+      chat.innerHTML='<div class="ai-message assistant"><b>🔎 Audit complet — Score : '+score+'/100</b><br><br>'+
+        items.map(it=>(it.level==='bad'?'🔴 ':it.level==='warn'?'🟠 ':'🟢 ')+it.text).join('<br><br>')+
+        '<br><br>👉 Utilisez les boutons rapides ci-dessus, ou posez-moi une question !</div>';
+      chat.scrollTop=0;
+    },
+    PROF_KEYWORDS:{
+      'dev|développ|ingénieur logiciel|software|full stack|front|back':['Git','CI/CD','Tests unitaires','API REST','Agile/Scrum','Docker','Revue de code','Clean code'],
+      'market|communication|growth|social media':['SEO/SEA','Google Analytics','Content marketing','CRM','Taux de conversion','A/B testing','Réseaux sociaux','Brand content'],
+      'finance|comptab|audit|contrôle de gestion':['Reporting','Consolidation','IFRS','Excel avancé','Power BI','Budget prévisionnel','Analyse de coûts','SAP'],
+      'design|ux|ui|graphi':['Figma','Design system','Prototypage','Tests utilisateurs','Accessibilité','Wireframes','Adobe Creative Suite','Design thinking'],
+      'rh|ressources humaines|recrut|talent':['Sourcing','ATS','Marque employeur','Entretiens structurés','SIRH','Onboarding','GPEC','Droit social'],
+      'vente|commercial|business dev|account':['Prospection','Négociation','CRM (Salesforce/HubSpot)','Closing','Pipeline','Objectifs chiffrés','Fidélisation','Cycle de vente'],
+      'data|analyst|scientist|bi':['SQL','Python','Power BI/Tableau','Machine Learning','Dataviz','ETL','Statistiques','Storytelling de données'],
+      'projet|project|product|scrum|agile|po|pm':['Roadmap','Backlog','Scrum/Kanban','Jira','Gestion des parties prenantes','KPI','Budget','Priorisation']
+    },
+    keywordsForJob(){
+      const jt=(currentProfile.info.jobTitle||'').toLowerCase();
+      for(const pattern in this.PROF_KEYWORDS){
+        if(pattern.split('|').some(k=>jt.includes(k))) return this.PROF_KEYWORDS[pattern];
+      }
+      return ['Travail d\'équipe','Autonomie','Rigueur','Communication','Gestion des priorités','Résolution de problèmes','Adaptabilité','Outils bureautiques'];
+    },
+    addMsg(html,who){
+      const chat=document.getElementById('aiChat'); if(!chat) return;
+      chat.innerHTML+='<div class="ai-message '+(who||'assistant')+'">'+html+'</div>';
+      chat.scrollTop=chat.scrollHeight;
+    },
+    showTyping(){ const c=document.getElementById('aiChat'); if(c){ c.innerHTML+='<div class="ai-typing" id="aiTyping"><span></span><span></span><span></span></div>'; c.scrollTop=c.scrollHeight; } },
+    hideTyping(){ const t=document.getElementById('aiTyping'); if(t) t.remove(); },
+    reply(html,delay){
+      this.showTyping();
+      setTimeout(()=>{ this.hideTyping(); this.addMsg(html); },delay||650);
+    },
+    improveDesc(text){
+      let t=text;
+      const map={'fait ':'réalisé ','aidé à':'contribué à','participé à':'piloté','travaillé sur':'développé','chargé de':'en charge du pilotage de','responsable de':'pilotage de','géré':'piloté','m\'occupais de':'assurais le pilotage de'};
+      Object.keys(map).forEach(k=>{ t=t.replace(new RegExp(k,'gi'),map[k]); });
+      return t;
+    },
+    improveOne(arr,idx){
+      const item=currentProfile[arr][idx]; if(!item||!item.description){ Notifications.show('Écrivez d\'abord une description, je l\'améliorerai !','warning'); return; }
+      const improved=this.improveDesc(item.description);
+      const hasNum=/\d/.test(item.description);
+      item.description=improved;
+      Storage.scheduleSave(); ResumeBuilder.renderSectionManager(); ResumeBuilder.openSectionBody(arr); ResumeBuilder.render();
+      Notifications.show(hasNum?'Description renforcée avec des verbes d\'action ✓':'Verbes améliorés ✓ — Ajoutez un chiffre pour + d\'impact !','success',4000);
+    },
+    quickAction(action){
+      const p=currentProfile, i=p.info;
+      const job=i.jobTitle||'professionnel·le';
+      switch(action){
+        case 'audit': this.openWithAudit(); return;
+        case 'summary':{
+          const skills=(p.skills||[]).slice(0,3).map(s=>s.name).filter(Boolean).join(', ');
+          const nbExp=(p.experiences||[]).length;
+          const sug=job.charAt(0).toUpperCase()+job.slice(1)+(nbExp?' avec '+(nbExp>=3?'une solide expérience':'une première expérience confirmée')+' acquise sur '+nbExp+' poste'+(nbExp>1?'s':''):'')+
+            (skills?', spécialisé·e en '+skills:'')+'. Orienté·e résultats, je combine rigueur et sens du collectif pour livrer des projets à fort impact. À la recherche d\'un nouveau défi où mettre cette expertise au service d\'une équipe ambitieuse.';
+          this.reply('📝 <b>Proposition de résumé :</b><br><br>« '+esc(sug)+' »<br><br><button class="btn btn-xs btn-primary" onclick="CVision.AI.applySummary(this)" data-text="'+esc(sug)+'">✓ Utiliser ce résumé</button> <span style="font-size:.72rem;color:var(--text3)">Personnalisez-le ensuite avec un chiffre clé !</span>');
+          return;
+        }
+        case 'improve':{
+          const exps=p.experiences||[];
+          const withDesc=exps.filter(e=>e.description&&e.description.length>10);
+          if(!withDesc.length){ this.reply('Ajoutez d\'abord des descriptions à vos expériences (onglet Sections), puis relancez-moi : je remplacerai les verbes faibles par des verbes d\'action percutants.'); return; }
+          exps.forEach(e=>{ if(e.description) e.description=this.improveDesc(e.description); });
+          Storage.scheduleSave(); ResumeBuilder.renderSectionManager(); ResumeBuilder.render();
+          this.reply('⚡ J\'ai renforcé <b>'+withDesc.length+' description(s)</b> : verbes faibles remplacés par des verbes d\'action (piloté, conçu, optimisé…).<br><br>💡 <b>Étape suivante :</b> ajoutez un chiffre par mission ("+25%", "équipe de 6", "budget 40 K€") — c\'est ce qui fait la différence.');
+          return;
+        }
+        case 'verbs':{
+          this.reply('💬 <b>Verbes d\'action par objectif :</b><br><br>'+
+            '<b>Leadership :</b> piloté, dirigé, coordonné, supervisé, fédéré<br>'+
+            '<b>Création :</b> conçu, développé, lancé, élaboré, structuré<br>'+
+            '<b>Amélioration :</b> optimisé, accéléré, automatisé, rationalisé, fiabilisé<br>'+
+            '<b>Résultats :</b> augmenté, généré, réduit (les coûts), dépassé (les objectifs)<br>'+
+            '<b>Analyse :</b> audité, diagnostiqué, modélisé, évalué, anticipé<br><br>'+
+            'Formule magique : <b>Verbe d\'action + mission + résultat chiffré</b>.<br>Ex : « Optimisé le tunnel d\'achat → +18% de conversion en 4 mois »');
+          return;
+        }
+        case 'keywords':{
+          const kws=this.keywordsForJob();
+          const txt=ResumeBuilder.fullText().toLowerCase();
+          const missing=kws.filter(k=>!txt.includes(k.toLowerCase()));
+          const present=kws.filter(k=>txt.includes(k.toLowerCase()));
+          this.reply('🎯 <b>Mots-clés attendus pour "'+esc(job)+'" :</b><br><br>'+
+            (present.length?'✅ Déjà présents : '+present.map(k=>'<span class="suggestion-chip on">'+esc(k)+'</span>').join(' ')+'<br><br>':'')+
+            (missing.length?'➕ À ajouter si pertinents : '+missing.map(k=>'<span class="suggestion-chip" onclick="CVision.AI.addSkillFromChip(this)" data-k="'+esc(k)+'">'+esc(k)+' +</span>').join(' ')+'<br><br><span style="font-size:.72rem;color:var(--text3)">Cliquez sur un mot-clé pour l\'ajouter à vos compétences.</span>':'Tout y est, bravo !')+
+            '<br><br>💡 Pour un matching précis, collez l\'offre d\'emploi dans l\'outil ATS (bouton "ATS" en haut).');
+          return;
+        }
+        case 'letter': Tools.openLetter(); return;
+        case 'linkedin': Tools.openLinkedIn(); return;
+        case 'interview': Tools.openInterview(); return;
+        case 'ideas':{
+          const sug=[];
+          if(!(p.projects||[]).length) sug.push('➕ <b>Section Projets</b> : même un projet perso ou associatif montre votre initiative.');
+          if(!(p.certifications||[]).length) sug.push('➕ <b>Certifications</b> : Google, LinkedIn Learning, OpenClassrooms… gratuites et valorisantes.');
+          if(!(p.customSections||[]).length) sug.push('➕ <b>Section personnalisée</b> (onglet Sections) : Bénévolat, Publications, Conférences…');
+          if(!p.photoData) sug.push('📷 <b>Photo pro</b> : fond neutre, sourire, lumière naturelle (facultative mais courante en France).');
+          if(!i.linkedin) sug.push('🔗 <b>LinkedIn</b> : 87% des recruteurs vérifient le profil. Ajoutez le lien !');
+          if((p.skills||[]).length&&(p.skillStyle||'bars')==='bars') sug.push('🎨 Essayez le style <b>"Badges"</b> pour vos compétences (onglet Sections → Compétences) : plus moderne et compatible ATS.');
+          sug.push('🧪 Testez le thème <b>'+(p.theme==='moderne'?'Premium ou Noir Élégant':'Moderne')+'</b> pour voir votre contenu sous un autre angle.');
+          sug.push('📐 Lancez le <b>Smart-Fit</b> (onglet Outils) si votre CV dépasse une page.');
+          this.reply('💡 <b>Suggestions personnalisées :</b><br><br>'+sug.slice(0,6).join('<br><br>'));
+          return;
+        }
+      }
+    },
+    applySummary(btn){
+      currentProfile.info.summary=btn.dataset.text;
+      Storage.scheduleSave(); UI.syncFromProfile(); ResumeBuilder.render(); this.renderInlineCoach();
+      Notifications.show('Résumé appliqué ✓ — Personnalisez-le !','success');
+    },
+    addSkillFromChip(el){
+      const k=el.dataset.k;
+      (currentProfile.skills=currentProfile.skills||[]).push({name:k,level:75});
+      Storage.scheduleSave(); ResumeBuilder.renderSectionManager(); ResumeBuilder.render(); this.renderInlineCoach();
+      el.classList.add('on'); el.onclick=null; el.textContent=k+' ✓';
+      Notifications.show('"'+k+'" ajouté aux compétences','success');
+    },
+    INTENTS:[
+      {k:['trou','vide','pause','arrêt','chômage'],r:'Un trou dans le CV n\'est pas un drame ! 3 stratégies :<br><br>1️⃣ <b>Assumez-le</b> : une ligne sobre "2023 — Projet personnel / formation / congé parental" vaut mieux qu\'un silence suspect.<br>2️⃣ <b>Valorisez la période</b> : formation en ligne, bénévolat, freelance ponctuel.<br>3️⃣ <b>Format par compétences</b> : si les trous sont nombreux, organisez le CV autour de vos savoir-faire plutôt que de la chronologie.'},
+      {k:['reconversion','changer de métier','réorient'],r:'Pour une reconversion réussie sur le CV :<br><br>• <b>Titre cible</b> : affichez le métier visé, pas l\'ancien.<br>• <b>Résumé "pont"</b> : expliquez en 2 phrases ce que votre ancien métier apporte au nouveau.<br>• <b>Compétences transférables</b> en avant : gestion, relation client, rigueur…<br>• Ajoutez formations/certifications récentes en haut.<br><br>💡 Créez un 2e profil (bouton en haut au centre) pour tester une version "reconversion" sans toucher à l\'original !'},
+      {k:['junior','débutant','premier emploi','jeune diplômé','pas d\'expérience','sans expérience'],r:'CV junior : misez sur le potentiel !<br><br>• Mettez la <b>Formation avant les Expériences</b> (réordonnez dans l\'onglet Sections ⬆️).<br>• Stages, alternances, jobs étudiants = vraies expériences. Décrivez-les avec des résultats.<br>• <b>Projets académiques ou persos</b> : section Projets, très valorisée.<br>• Thème <b>Étudiant</b> conçu pour vous (onglet Design).'},
+      {k:['photo'],r:'La photo sur le CV en France : facultative mais fréquente.<br><br>✅ Si vous en mettez une : fond neutre, tenue pro, sourire naturel, bonne lumière.<br>❌ Évitez : selfies, photos de vacances recadrées, filtres.<br><br>💡 Pour les candidatures anonymes ou l\'international (UK/US où la photo est déconseillée), utilisez le <b>Mode Anonyme</b> (icône 🕶️ en haut) ou supprimez-la simplement.'},
+      {k:['longueur','combien de page','2 pages','une page','trop long'],r:'Règle d\'or : <b>1 page jusqu\'à ~8 ans d\'expérience</b>, 2 pages au-delà ou pour les profils académiques.<br><br>La jauge en haut de l\'aperçu vous montre le remplissage de la page. Si vous débordez légèrement, lancez le <b>Smart-Fit</b> (onglet Outils) : il compacte automatiquement la mise en page.'},
+      {k:['ats','robot','logiciel de tri','parsing'],r:'Les ATS (logiciels de tri) scannent votre CV avant tout humain. Pour les apprivoiser :<br><br>• Mots-clés de l\'offre repris <b>tels quels</b> dans le CV.<br>• Intitulés de sections standards (le renommage exotique peut les perdre).<br>• Export <b>TXT</b> disponible dans le menu Exporter : 100% lisible par tous les ATS.<br><br>👉 Collez une offre dans l\'outil <b>ATS</b> (bouton en haut) : je calcule votre taux de matching réel.'},
+      {k:['entretien','interview','questions'],r:'Je peux générer des <b>questions d\'entretien personnalisées</b> selon votre profil ! Cliquez sur le bouton "🎤 Questions d\'entretien" ci-dessus, ou onglet Outils → Simulation d\'entretien.'},
+      {k:['soft skill','savoir-être','qualité'],r:'Les soft skills comptent, mais <b>montrez-les plutôt que de les lister</b> :<br><br>❌ "Esprit d\'équipe, rigueur, autonomie" (tout le monde l\'écrit)<br>✅ "Coordonné une équipe de 6 personnes sur 3 fuseaux horaires" (l\'esprit d\'équipe est prouvé)<br><br>Si vous tenez à une liste, glissez 2-3 soft skills max dans les compétences, avec le style "Badges".'},
+      {k:['couleur','design','thème','quel modèle','quel theme'],r:'Guide rapide des thèmes :<br><br>🎨 <b>Moderne</b> : polyvalent, le plus populaire<br>🏢 <b>Corporate</b> : finance, droit, conseil<br>⬜ <b>Minimaliste</b> : profils seniors, sobriété<br>💻 <b>Tech</b> : développeurs (clin d\'œil terminal)<br>✨ <b>Premium / Noir</b> : direction, luxe, créa haut de gamme<br>🎓 <b>Étudiant</b> : juniors et alternance<br>🌈 <b>Créatif</b> : design, com, marketing<br><br>Couleur : restez sur 1 couleur d\'accent. Bleu = confiance (passe-partout), vert = croissance, noir = autorité.'},
+      {k:['lettre','motivation'],r:'Je génère une lettre de motivation pré-remplie depuis votre CV : bouton "✉️ Lettre" ci-dessus ou onglet Outils. Elle reprend votre poste, vos compétences clés et vos résultats — il ne reste qu\'à la personnaliser pour l\'entreprise visée.'},
+      {k:['merci','top','super','génial','parfait'],r:'Avec plaisir ! 🚀 Je reste là si besoin. Pensez à exporter régulièrement votre CV en JSON (menu Exporter) pour avoir une sauvegarde.'},
+      {k:['bonjour','salut','hello','coucou'],r:'Bonjour ! 👋 Je suis votre coach CV. Je peux :<br><br>• Auditer votre CV en détail (bouton "🔎 Audit")<br>• Générer résumé, lettre, bio LinkedIn<br>• Suggérer des mots-clés pour votre métier<br>• Répondre à vos questions (trous de CV, reconversion, ATS, design…)<br><br>Que puis-je faire pour vous ?'}
+    ],
+    send(){
+      const inp=document.getElementById('aiInput'); if(!inp||!inp.value.trim()) return;
+      const q=inp.value.trim(); inp.value='';
+      this.addMsg(esc(q),'user');
+      const ql=q.toLowerCase();
+      const intent=this.INTENTS.find(it=>it.k.some(k=>ql.includes(k)));
+      if(intent){ this.reply(intent.r); return; }
+      const score=this.completeness();
+      const tips=this.audit().filter(a=>a.level!=='ok').slice(0,2).map(a=>'• '+a.text).join('<br>');
+      this.reply('Bonne question ! Je suis un coach local (aucune donnée envoyée sur internet), donc je raisonne sur des règles éprouvées de recrutement.<br><br>Ce que je vois sur votre CV actuel (score '+score+'/100) :<br>'+(tips||'• Structure solide ✓')+'<br><br>Essayez aussi : "trou dans mon CV", "reconversion", "junior", "longueur idéale", "conseils ATS", "quel thème choisir"…');
+    }
+  };
+
+  /* ══ ANALYSE ATS RÉELLE ══ */
+  const ATS = {
+    STOP:new Set(('le la les un une des du de et ou à au aux en dans pour par sur avec sans sous vous nous votre vos notre nos ce cette ces son sa ses qui que quoi dont où est sont être avoir fait faire plus très bien tout tous toute toutes ainsi aussi comme entre vers chez afin leur leurs il elle ils elles je tu on ne pas the and or of to in for with a an is are be we you your our this that les profil poste mission missions entreprise société recherche recherchons candidat candidate h f cdi cdd stage temps plein partiel salaire avantages équipe rejoindre rejoignez offre emploi expérience ans année années niveau bac master licence vous serez vos').split(' ')),
+    tokenize(text){
+      return (text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9+#.]{3,}/g)||[]).filter(w=>!this.STOP.has(w));
+    },
+    topKeywords(text,n){
+      const freq={};
+      this.tokenize(text).forEach(w=>{ freq[w]=(freq[w]||0)+1; });
+      return Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,n||18);
+    },
+    analyze(){
+      const body=document.getElementById('atsModalBody'); if(!body) return;
+      const offer=document.getElementById('jobOfferInput')?document.getElementById('jobOfferInput').value.trim():'';
+      const cvText=ResumeBuilder.fullText();
+      const cvNorm=cvText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      const p=currentProfile;
+      /* checks structurels */
+      const checks=[
+        {ok:!!p.info.email,label:'Email présent'},
+        {ok:!!p.info.phone,label:'Téléphone présent'},
+        {ok:!!p.info.jobTitle,label:'Titre de poste clair'},
+        {ok:!!(p.info.summary&&p.info.summary.length>40),label:'Résumé professionnel'},
+        {ok:(p.experiences||[]).length>0,label:'Expériences détaillées'},
+        {ok:(p.skills||[]).length>=4,label:'Au moins 4 compétences'},
+        {ok:/\d/.test((p.experiences||[]).map(e=>e.description||'').join('')),label:'Résultats chiffrés'},
+        {ok:cvText.split(/\s+/).length>=120,label:'Densité de contenu suffisante'}
+      ];
+      const structScore=Math.round(checks.filter(c=>c.ok).length/checks.length*100);
+      let matchHTML='', finalScore=structScore;
+      if(offer&&offer.length>60){
+        const kws=this.topKeywords(offer,18);
+        const present=kws.filter(k=>cvNorm.includes(k));
+        const missing=kws.filter(k=>!cvNorm.includes(k));
+        const matchScore=kws.length?Math.round(present.length/kws.length*100):0;
+        finalScore=Math.round(structScore*0.4+matchScore*0.6);
+        matchHTML='<div style="margin-top:18px"><div style="font-weight:700;font-size:.9rem;margin-bottom:8px">🎯 Matching avec l\'offre collée — '+matchScore+'%</div>'+
+          '<div style="font-size:.8rem;margin-bottom:6px">✅ Mots-clés de l\'offre présents dans votre CV :</div>'+
+          '<div style="margin-bottom:10px">'+(present.length?present.map(k=>'<span class="badge badge-green" style="margin:2px">'+esc(k)+'</span>').join(' '):'<i style="font-size:.8rem;color:var(--text2)">Aucun pour l\'instant</i>')+'</div>'+
+          '<div style="font-size:.8rem;margin-bottom:6px">❌ Manquants (intégrez-les si pertinents, dans vos descriptions ou compétences) :</div>'+
+          '<div>'+missing.map(k=>'<span class="badge badge-red" style="margin:2px">'+esc(k)+'</span>').join(' ')+'</div></div>';
+      } else {
+        matchHTML='<div style="margin-top:16px;padding:12px;background:var(--bg2);border-radius:8px;border:1px dashed var(--border2)"><div style="font-size:.85rem;font-weight:600;margin-bottom:6px">🎯 Matching ciblé</div><p style="font-size:.8rem;color:var(--text2);margin-bottom:8px">Collez une offre d\'emploi pour mesurer votre compatibilité réelle et identifier les mots-clés manquants.</p><textarea class="form-control" id="jobOfferInput" rows="4" placeholder="Collez le texte de l\'offre ici…"></textarea><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="CVision.ATS.analyze()">Analyser la compatibilité</button></div>';
+      }
+      const col=finalScore>=75?'#22c55e':finalScore>=50?'#f59e0b':'#ef4444';
+      body.innerHTML='<div style="display:flex;align-items:center;gap:20px;margin-bottom:18px">'+
+        '<div class="ats-gauge" style="--ats:'+finalScore+'"><div>'+finalScore+'</div></div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">Score ATS '+(offer&&offer.length>60?'(structure + matching)':'structurel')+'</div>'+
+        '<div style="font-size:.82rem;color:var(--text2)">'+(finalScore>=75?'Excellent — votre CV passera la plupart des filtres automatiques.':finalScore>=50?'Correct, mais des points bloquants subsistent.':'Risque élevé de rejet automatique : corrigez les points rouges.')+'</div></div></div>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+        checks.map(c=>'<div class="coach-item '+(c.ok?'ok':'bad')+'"><span class="coach-dot"></span><span>'+c.label+'</span></div>').join('')+'</div>'+matchHTML;
+    }
+  };
+
+  /* ══ EXPORT MULTI-FORMATS ══ */
+  const Export = {
+    prepare(cb){
+      const doc=document.getElementById('cvDocument');
+      const transform=doc.style.transform; doc.style.transform='scale(1)';
+      setTimeout(()=>cb(doc,()=>{ doc.style.transform=transform; }),200);
+    },
+    toPDF(){
+      UI.closeModal('exportModal');
+      Notifications.show('Génération du PDF en cours…','info');
+      this.prepare((doc,restore)=>{
+        html2canvas(doc,{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(canvas=>{
+          restore();
+          const {jsPDF}=window.jspdf;
+          const pdf=new jsPDF('p','mm','a4');
+          const pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
+          const imgH=canvas.height*pw/canvas.width;
+          if(imgH<=ph+2){
+            pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,pw,imgH);
+          } else {
+            /* multi-pages : découpe verticale du canvas */
+            const pagePx=Math.floor(canvas.width*ph/pw);
+            let y=0, page=0;
+            while(y<canvas.height){
+              const slice=document.createElement('canvas');
+              slice.width=canvas.width; slice.height=Math.min(pagePx,canvas.height-y);
+              slice.getContext('2d').drawImage(canvas,0,y,canvas.width,slice.height,0,0,canvas.width,slice.height);
+              if(page>0) pdf.addPage();
+              pdf.addImage(slice.toDataURL('image/jpeg',0.96),'JPEG',0,0,pw,slice.height*pw/slice.width);
+              y+=pagePx; page++;
+            }
+          }
+          pdf.save((currentProfile.name||'CV').replace(/\s+/g,'_')+'.pdf');
+          Notifications.show('PDF téléchargé ✓','success');
+        }).catch(()=>{ restore(); Notifications.show('Erreur lors de la génération PDF','error'); });
+      });
+    },
+    toPNG(){
+      UI.closeModal('exportModal');
+      Notifications.show('Génération de l\'image…','info');
+      this.prepare((doc,restore)=>{
+        html2canvas(doc,{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(canvas=>{
+          restore();
+          const a=document.createElement('a');
+          a.download=(currentProfile.name||'CV').replace(/\s+/g,'_')+'.png';
+          a.href=canvas.toDataURL('image/png'); a.click();
+          Notifications.show('PNG téléchargé ✓','success');
+        }).catch(()=>{ restore(); Notifications.show('Erreur export PNG','error'); });
+      });
+    },
+    toTXT(){
+      UI.closeModal('exportModal');
+      const p=currentProfile, i=p.info, L=[];
+      L.push(((i.firstName||'')+' '+(i.lastName||'')).trim().toUpperCase());
+      if(i.jobTitle) L.push(i.jobTitle);
+      const contact=[i.email,i.phone,i.address,i.linkedin,i.github,i.website,i.driving].filter(Boolean).join(' | ');
+      if(contact) L.push(contact);
+      L.push('');
+      ResumeBuilder.orderedSections().forEach(s=>{
+        if(!ResumeBuilder.sectionHasContent(s.id)) return;
+        L.push('==== '+s.title.toUpperCase()+' ====');
+        switch(s.id){
+          case 'summary': L.push(i.summary); break;
+          case 'experiences': (p.experiences||[]).forEach(e=>{ L.push((e.title||'')+' — '+(e.company||'')+' ('+(e.startDate||'')+' - '+(e.endDate||'Présent')+')'); if(e.description) L.push(e.description); L.push(''); }); break;
+          case 'education': (p.education||[]).forEach(e=>{ L.push((e.degree||'')+' — '+(e.school||'')+' ('+(e.startDate||'')+' - '+(e.endDate||'')+')'+(e.mention?' — '+e.mention:'')); }); break;
+          case 'skills': L.push((p.skills||[]).map(s2=>s2.name).filter(Boolean).join(', ')); break;
+          case 'languages': (p.languages||[]).forEach(l=>L.push((l.name||'')+' : '+(l.level||''))); break;
+          case 'certifications': (p.certifications||[]).forEach(c=>L.push((c.name||'')+(c.org?' — '+c.org:'')+(c.year?' ('+c.year+')':''))); break;
+          case 'projects': (p.projects||[]).forEach(pr=>{ L.push((pr.name||'')+(pr.technologies?' ['+pr.technologies+']':'')); if(pr.description) L.push(pr.description); }); break;
+          case 'interests': L.push((p.interests||[]).map(it=>it.name).filter(Boolean).join(', ')); break;
+          case 'references': (p.references||[]).forEach(r=>L.push((r.name||'')+(r.detail?' — '+r.detail:''))); break;
+          default:{ const cs=(p.customSections||[]).find(c=>c.id===s.id); if(cs) L.push(cs.content); }
+        }
+        L.push('');
+      });
+      const blob=new Blob([L.filter(x=>x!==undefined).join('\n')],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download=(currentProfile.name||'CV').replace(/\s+/g,'_')+'.txt'; a.click();
+      URL.revokeObjectURL(url);
+      Notifications.show('TXT (100% compatible ATS) téléchargé ✓','success');
+    },
+    toPrint(){ UI.closeModal('exportModal'); setTimeout(()=>window.print(),150); }
+  };
+
+  /* ══ MULTI-PROFILS ══ */
+  const MultiProfiles = {
+    openModal(){
+      const b=document.getElementById('profilesModalBody'); if(!b) return;
+      const list=Storage.getProfiles();
+      b.innerHTML=list.map(p=>{
+        const active=p.id===currentProfile.id;
+        const nbExp=(p.experiences||[]).length;
+        return '<div class="profile-card'+(active?' active':'')+'">'+
+        '<div class="profile-card-icon" onclick="CVision.MultiProfiles.switchTo(\''+p.id+'\')"><i data-lucide="file-text"></i></div>'+
+        '<div class="profile-card-info" onclick="CVision.MultiProfiles.switchTo(\''+p.id+'\')">'+
+          '<div class="profile-card-name">'+esc(p.name||'Sans titre')+(active?' <span class="badge badge-green">actif</span>':'')+'</div>'+
+          '<div class="profile-card-meta">Thème '+esc(p.theme||'moderne')+' · '+nbExp+' expérience'+(nbExp>1?'s':'')+'</div></div>'+
+        '<div style="display:flex;gap:2px">'+
+          '<button class="btn-icon sm" data-tooltip="Renommer" onclick="CVision.MultiProfiles.rename(\''+p.id+'\')"><i data-lucide="pencil" style="width:13px;height:13px"></i></button>'+
+          '<button class="btn-icon sm" data-tooltip="Dupliquer" onclick="CVision.MultiProfiles.duplicate(\''+p.id+'\')"><i data-lucide="copy" style="width:13px;height:13px"></i></button>'+
+          '<button class="btn-icon sm" data-tooltip="Supprimer" onclick="CVision.MultiProfiles.remove(\''+p.id+'\')"><i data-lucide="trash-2" style="width:13px;height:13px;color:#ef4444"></i></button>'+
+        '</div></div>';
+      }).join('');
+      UI.openModal('profilesModal');
+      if(window.lucide) lucide.createIcons();
+    },
+    switchTo(id){
+      if(id===currentProfile.id){ UI.closeModal('profilesModal'); return; }
+      Storage.save(); Storage.setActiveId(id); Storage.loadActive();
+      History.clear();
+      UI.syncFromProfile(); ResumeBuilder.renderSectionManager(); ResumeBuilder.render(); AI.renderInlineCoach();
+      UI.closeModal('profilesModal');
+      Notifications.show('CV "'+currentProfile.name+'" chargé','success');
+    },
+    create(){
+      const name=prompt('Nom du nouveau CV :','CV — Candidature ciblée'); if(!name) return;
+      const d=defaultData(); d.name=name;
+      const list=Storage.getProfiles(); list.push(d); Storage.saveProfiles(list);
+      this.switchTo(d.id);
+    },
+    duplicate(id){
+      const list=Storage.getProfiles();
+      const src=list.find(p=>p.id===id); if(!src) return;
+      const cl=JSON.parse(JSON.stringify(src));
+      cl.id=Date.now().toString(); cl.name=(src.name||'CV')+' (copie)';
+      list.push(cl); Storage.saveProfiles(list);
+      this.openModal();
+      Notifications.show('CV dupliqué — idéal pour adapter à une autre offre !','success');
+    },
+    rename(id){
+      const list=Storage.getProfiles();
+      const p=list.find(x=>x.id===id); if(!p) return;
+      const n=prompt('Nouveau nom :',p.name); if(!n) return;
+      p.name=n;
+      if(currentProfile.id===id) currentProfile.name=n;
+      Storage.saveProfiles(list); UI.syncFromProfile(); this.openModal();
+    },
+    remove(id){
+      let list=Storage.getProfiles();
+      if(list.length<=1){ Notifications.show('Impossible de supprimer le dernier CV.','warning'); return; }
+      const p=list.find(x=>x.id===id);
+      if(!confirm('Supprimer définitivement "'+(p?p.name:'')+'" ?')) return;
+      list=list.filter(x=>x.id!==id); Storage.saveProfiles(list);
+      if(currentProfile.id===id){ Storage.setActiveId(list[0].id); Storage.loadActive(); UI.syncFromProfile(); ResumeBuilder.renderSectionManager(); ResumeBuilder.render(); }
+      this.openModal();
+      Notifications.show('CV supprimé','info');
+    }
+  };
+
+  /* ══ PALETTE DE COMMANDES ══ */
+  const CommandPalette = {
+    sel:0,
+    items(){
+      const its=[];
+      THEMES.forEach(t=>its.push({g:'Thèmes',label:t.emoji+' Thème '+t.label,k:'theme modele '+t.id,run:()=>ThemeManager.setTheme(t.id)}));
+      COLORS.forEach(c=>its.push({g:'Couleurs',label:'🎨 Couleur '+c.label,k:'couleur '+c.id+' '+c.label,run:()=>ThemeManager.setColor(c.id)}));
+      its.push(
+        {g:'Actions',label:'📐 Smart-Fit (tenir sur 1 page)',k:'smart fit ajuster page',run:()=>SmartFit.adjust()},
+        {g:'Actions',label:'↩️ Annuler (Ctrl+Z)',k:'undo annuler',run:()=>History.undo()},
+        {g:'Actions',label:'🔎 Audit IA complet',k:'audit coach ia score',run:()=>AI.openWithAudit()},
+        {g:'Actions',label:'🎯 Analyse ATS',k:'ats analyse matching',run:()=>{ATS.analyze();UI.openModal('atsModal');}},
+        {g:'Actions',label:'🕶️ Mode anonyme',k:'anonyme blind masquer',run:()=>UI.toggleAnonymous()},
+        {g:'Actions',label:'🧪 Charger un CV d\'exemple',k:'exemple demo remplir',run:()=>ResumeBuilder.loadExample()},
+        {g:'Export',label:'📄 Exporter en PDF',k:'pdf export telecharger',run:()=>Export.toPDF()},
+        {g:'Export',label:'🖼️ Exporter en PNG',k:'png image export',run:()=>Export.toPNG()},
+        {g:'Export',label:'📃 Exporter en TXT (ATS)',k:'txt texte ats export',run:()=>Export.toTXT()},
+        {g:'Export',label:'💾 Sauvegarder en JSON',k:'json sauvegarde backup',run:()=>Storage.exportJSON()},
+        {g:'Export',label:'🖨️ Imprimer',k:'imprimer print',run:()=>Export.toPrint()},
+        {g:'Outils',label:'✉️ Lettre de motivation',k:'lettre motivation',run:()=>Tools.openLetter()},
+        {g:'Outils',label:'💼 Bio LinkedIn',k:'linkedin bio profil',run:()=>Tools.openLinkedIn()},
+        {g:'Outils',label:'🎤 Questions d\'entretien',k:'entretien interview questions',run:()=>Tools.openInterview()},
+        {g:'Outils',label:'📂 Gérer mes CV',k:'profils cv gerer multi',run:()=>MultiProfiles.openModal()},
+        {g:'Affichage',label:'🌙 Basculer clair / sombre',k:'sombre clair dark light theme interface',run:()=>ThemeManager.toggle()},
+        {g:'Affichage',label:'🔍 Densité compacte',k:'densite compact',run:()=>{ThemeManager.setDensity('compact');UI.syncFromProfile();}},
+        {g:'Affichage',label:'🔍 Densité aérée',k:'densite aere espace',run:()=>{ThemeManager.setDensity('aere');UI.syncFromProfile();}}
+      );
+      return its;
+    },
+    filtered:[],
+    open(){ document.getElementById('commandOverlay').classList.add('open'); const i=document.getElementById('commandInput'); i.value=''; this.filter(''); setTimeout(()=>i.focus(),50); },
+    close(){ document.getElementById('commandOverlay').classList.remove('open'); },
+    isOpen(){ return document.getElementById('commandOverlay').classList.contains('open'); },
+    filter(q){
+      const list=document.getElementById('commandList'); if(!list) return;
+      const ql=(q||'').toLowerCase();
+      this.filtered=this.items().filter(it=>!ql||it.label.toLowerCase().includes(ql)||it.k.includes(ql));
+      this.sel=0;
+      let html='', lastG='';
+      this.filtered.forEach((it,idx)=>{
+        if(it.g!==lastG){ html+='<div class="command-group-label">'+it.g+'</div>'; lastG=it.g; }
+        html+='<div class="command-item'+(idx===this.sel?' selected':'')+'" data-idx="'+idx+'" onclick="CVision.CommandPalette.run('+idx+')"><span class="command-item-label">'+it.label+'</span></div>';
+      });
+      list.innerHTML=html||'<div style="padding:16px;font-size:.85rem;color:var(--text3);text-align:center">Aucun résultat</div>';
+    },
+    move(dir){
+      if(!this.filtered.length) return;
+      this.sel=(this.sel+dir+this.filtered.length)%this.filtered.length;
+      document.querySelectorAll('.command-item').forEach((el,i)=>el.classList.toggle('selected',i===this.sel));
+      const el=document.querySelector('.command-item.selected'); if(el) el.scrollIntoView({block:'nearest'});
+    },
+    runSelected(){ this.run(this.sel); },
+    run(idx){
+      const it=this.filtered[idx]; if(!it) return;
+      this.close(); it.run();
+    }
+  };
+
+  /* ══ OUTILS GÉNÉRATEURS ══ */
+  const Tools = {
+    show(title,content,rows){
+      document.getElementById('toolModalTitle').textContent=title;
+      document.getElementById('toolModalBody').innerHTML='<textarea class="form-control" id="toolResult" rows="'+(rows||14)+'" style="font-size:.85rem;line-height:1.6">'+esc(content)+'</textarea><p style="font-size:.72rem;color:var(--text3);margin-top:8px">Modifiez librement le texte puis copiez-le.</p>';
+      UI.openModal('toolModal');
+    },
+    copyResult(){
+      const t=document.getElementById('toolResult'); if(!t) return;
+      t.select(); document.execCommand('copy');
+      if(navigator.clipboard) navigator.clipboard.writeText(t.value).catch(()=>{});
+      Notifications.show('Texte copié dans le presse-papiers ✓','success');
+    },
+    openLetter(){
+      const p=currentProfile, i=p.info;
+      const job=i.jobTitle||'[poste visé]';
+      const skills=(p.skills||[]).slice(0,3).map(s=>s.name).filter(Boolean).join(', ')||'[compétences clés]';
+      const lastExp=(p.experiences||[])[0];
+      const expLine=lastExp?('En tant que '+(lastExp.title||'professionnel·le')+' chez '+(lastExp.company||'mon employeur actuel')+', j\'ai notamment :\n'+(lastExp.description?lastExp.description.split('\n').slice(0,2).join('\n'):'• [réalisation marquante avec un chiffre]')):'Au cours de mon parcours, j\'ai développé des compétences solides directement applicables à ce poste.';
+      const letter='Objet : Candidature au poste de '+job+'\n\nMadame, Monsieur,\n\nVotre offre pour le poste de '+job+' a immédiatement retenu mon attention : elle correspond précisément à mon expertise en '+skills+' et à mes ambitions professionnelles.\n\n'+expLine+'\n\nCes résultats illustrent ma capacité à m\'investir pleinement et à générer un impact mesurable. Rejoindre votre équipe représenterait l\'opportunité de mettre cette énergie au service de [nom de l\'entreprise / projet qui vous attire].\n\nJe serais ravi·e d\'échanger avec vous lors d\'un entretien pour vous présenter plus en détail ma motivation et mes réalisations.\n\nDans cette attente, je vous prie d\'agréer, Madame, Monsieur, l\'expression de mes salutations distinguées.\n\n'+((i.firstName||'')+' '+(i.lastName||'')).trim()+'\n'+(i.phone||'')+'\n'+(i.email||'');
+      this.show('✉️ Lettre de motivation — générée depuis votre CV',letter,16);
+    },
+    openLinkedIn(){
+      const p=currentProfile, i=p.info;
+      const job=i.jobTitle||'[votre métier]';
+      const skills=(p.skills||[]).slice(0,4).map(s=>s.name).filter(Boolean).join(' · ')||'[vos expertises]';
+      const nbExp=(p.experiences||[]).length;
+      const bio='🚀 '+job+(nbExp>=2?' | '+nbExp+'+ expériences':'')+'\n\nJ\'aide les équipes à atteindre leurs objectifs grâce à mon expertise en : '+skills+'.\n\n'+(i.summary?i.summary+'\n\n':'')+'💬 Toujours partant·e pour échanger sur '+((p.interests||[]).slice(0,2).map(x=>x.name).filter(Boolean).join(', ')||'mon domaine')+'.\n📬 Contact : '+(i.email||'[email]');
+      this.show('💼 Bio LinkedIn — prête à coller',bio,10);
+    },
+    openInterview(){
+      const p=currentProfile, i=p.info;
+      const job=i.jobTitle||'ce poste';
+      const lastExp=(p.experiences||[])[0];
+      const skill1=(p.skills||[])[0]?p.skills[0].name:'votre compétence principale';
+      const qs=['1. Présentez-vous en 2 minutes. (Préparez un pitch : parcours → expertise → pourquoi ce poste)',
+        '2. Pourquoi vous et pas un autre candidat pour ce poste de '+job+' ?',
+        lastExp?'3. Parlez-moi de votre expérience chez '+(lastExp.company||'votre dernier employeur')+' : quel a été votre plus grand défi ?':'3. Parlez-moi d\'un défi que vous avez surmonté.',
+        '4. Donnez un exemple concret où votre maîtrise de "'+skill1+'" a fait la différence.',
+        '5. Racontez un échec professionnel et ce que vous en avez appris. (Méthode STAR : Situation, Tâche, Action, Résultat)',
+        '6. Comment gérez-vous les priorités quand tout est urgent ?',
+        '7. Où vous voyez-vous dans 3 ans ?',
+        '8. Quelles sont vos prétentions salariales ? (Préparez une fourchette argumentée)',
+        '9. Avez-vous des questions pour nous ? (TOUJOURS en avoir 2-3 : équipe, défis du poste, prochaines étapes)',
+        '',
+        '💡 CONSEILS :',
+        '• Chiffrez chaque exemple (la méthode STAR + un chiffre = réponse mémorable)',
+        '• Préparez 3 anecdotes polyvalentes réutilisables sur plusieurs questions',
+        '• Renseignez-vous sur l\'entreprise : actualité, valeurs, concurrents'];
+      this.show('🎤 Simulation d\'entretien — '+job,qs.join('\n\n'),18);
+    }
+  };
+
+  /* ══ RACCOURCIS CLAVIER ══ */
+  document.addEventListener('keydown',e=>{
+    const inApp=document.getElementById('page-app').classList.contains('active');
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); if(inApp) CommandPalette.open(); }
+    else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){ if(inApp&&!/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); History.undo(); } }
+    else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='z'){ if(inApp&&!/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); History.redo(); } }
+    else if(e.key==='Escape'){
+      if(CommandPalette.isOpen()) CommandPalette.close();
+      else document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+    }
+    else if(CommandPalette.isOpen()){
+      if(e.key==='ArrowDown'){ e.preventDefault(); CommandPalette.move(1); }
+      else if(e.key==='ArrowUp'){ e.preventDefault(); CommandPalette.move(-1); }
+      else if(e.key==='Enter'){ e.preventDefault(); CommandPalette.runSelected(); }
+    }
+  });
+
+  return { Storage, History, Notifications, UI, ThemeManager, SmartFit, ResumeBuilder, AI, ATS, Export, MultiProfiles, CommandPalette, Tools };
+})();
+
+/* ══ INITIALISATION ══ */
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof lucide!=='undefined') lucide.createIcons();
+  const ci=document.getElementById('commandInput');
+  if(ci) ci.addEventListener('input',e=>CVision.CommandPalette.filter(e.target.value));
+  /* Vignettes des 8 modèles sur la landing */
+  const tg=document.getElementById('templatesGrid');
+  if(tg){
+    const thumbs={
+      moderne:'<div class="template-thumb" style="background:linear-gradient(120deg,#2563eb 38%,#fff 38%)"><div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.3);margin:6px 0 8px 10px"></div><div style="height:5px;background:rgba(255,255,255,.6);border-radius:3px;width:34%;margin-left:6px;margin-bottom:5px"></div><div style="height:3px;background:#e2e8f0;border-radius:2px;margin:30px 0 4px 46%"></div><div style="height:3px;background:#e2e8f0;border-radius:2px;width:40%;margin-left:46%"></div></div>',
+      minimaliste:'<div class="template-thumb" style="background:#fff;padding:14px"><div style="height:9px;background:#0f172a;border-radius:2px;width:70%;margin-bottom:5px"></div><div style="height:4px;background:#e2e8f0;border-radius:2px;width:40%;margin-bottom:14px"></div><div style="height:2px;background:#1e293b;margin-bottom:10px"></div><div style="height:3px;background:#e2e8f0;border-radius:2px;margin-bottom:4px"></div><div style="height:3px;background:#e2e8f0;border-radius:2px;width:75%"></div></div>',
+      corporate:'<div class="template-thumb" style="background:#fff;padding:0"><div style="background:#1e293b;padding:12px"><div style="height:7px;background:rgba(255,255,255,.85);border-radius:2px;width:58%;margin-bottom:5px"></div><div style="height:3px;background:rgba(255,255,255,.3);border-radius:2px;width:35%"></div></div><div style="padding:10px"><div style="height:3px;background:#e2e8f0;margin-bottom:4px"></div><div style="height:3px;background:#e2e8f0;width:72%"></div></div></div>',
+      premium:'<div class="template-thumb" style="background:#fafafa;padding:12px;align-items:center"><div style="width:40px;height:40px;border-radius:50%;background:#e2e8f0;margin:0 auto 8px"></div><div style="height:7px;background:#0f172a;border-radius:2px;width:62%;margin:0 auto 5px"></div><div style="height:3px;background:#2563eb;border-radius:2px;width:42%;margin:0 auto 10px"></div><div style="height:3px;background:#e2e8f0;width:100%;margin-bottom:3px"></div><div style="height:3px;background:#e2e8f0;width:78%"></div></div>',
+      tech:'<div class="template-thumb" style="background:#0f172a;padding:12px"><div style="height:4px;background:#34d399;border-radius:2px;width:24%;margin-bottom:8px"></div><div style="height:5px;background:#38bdf8;border-radius:2px;width:58%;margin-bottom:5px"></div><div style="height:3px;background:rgba(56,189,248,.3);border-radius:2px;width:38%;margin-bottom:10px"></div><div style="height:2px;background:rgba(56,189,248,.2);margin-bottom:4px"></div><div style="height:2px;background:rgba(56,189,248,.12);width:72%"></div></div>',
+      etudiant:'<div class="template-thumb" style="background:#fff;padding:12px"><div style="height:5px;background:#2563eb;border-radius:99px;width:62%;margin-bottom:5px"></div><div style="height:3px;background:#dbeafe;border-radius:2px;width:42%;margin-bottom:10px"></div><div style="display:flex;gap:4px"><span style="background:#dbeafe;padding:2px 6px;border-radius:99px;font-size:8px;color:#2563eb">Stage</span><span style="background:#dbeafe;padding:2px 6px;border-radius:99px;font-size:8px;color:#2563eb">Licence</span></div></div>',
+      creatif:'<div class="template-thumb" style="background:linear-gradient(135deg,#2563eb,#7c3aed);padding:12px"><div style="height:7px;background:rgba(255,255,255,.9);border-radius:99px;width:58%;margin-bottom:5px"></div><div style="height:3px;background:rgba(255,255,255,.4);border-radius:99px;width:38%;margin-bottom:8px"></div><div style="background:rgba(255,255,255,.15);border-radius:4px;padding:6px"><div style="height:2px;background:rgba(255,255,255,.5);margin-bottom:3px"></div><div style="height:2px;background:rgba(255,255,255,.3);width:68%"></div></div></div>',
+      noir:'<div class="template-thumb" style="background:#0a0a0a;padding:12px"><div style="height:7px;background:#fff;border-radius:2px;width:52%;margin-bottom:5px"></div><div style="height:3px;background:#c9a86a;border-radius:99px;width:28%;margin-bottom:10px"></div><div style="height:1px;background:#222;margin-bottom:4px"></div><div style="height:2px;background:#333;width:68%;margin-bottom:3px"></div><div style="height:2px;background:#222;width:50%"></div></div>'
+    };
+    const badges={moderne:'⭐ Populaire',minimaliste:'Épuré',corporate:'Pro',premium:'✨ Top',tech:'Dev',etudiant:'Campus',creatif:'Design',noir:'Luxe'};
+    const labels={moderne:'Moderne',minimaliste:'Minimaliste',corporate:'Corporate',premium:'Premium',tech:'Tech',etudiant:'Étudiant',creatif:'Créatif',noir:'Noir Élégant'};
+    tg.innerHTML=Object.keys(thumbs).map(t=>'<div class="template-preview" onclick="CVision.UI.showApp();setTimeout(()=>CVision.ThemeManager.setTheme(\''+t+'\'),200)">'+thumbs[t]+'<div class="template-name">'+labels[t]+' <span class="template-badge">'+badges[t]+'</span></div></div>').join('');
+  }
+  /* Animation machine à écrire du hero */
+  const typed=document.getElementById('heroTyped');
+  if(typed){
+    const words=['impressionne','convainc','se démarque','décroche l\'entretien'];
+    let wi=0, chi=0, deleting=false;
+    const tick=()=>{
+      const w=words[wi];
+      if(!deleting){ chi++; if(chi===w.length){ deleting=true; setTimeout(tick,1600); typed.textContent=w; return; } }
+      else { chi--; if(chi===0){ deleting=false; wi=(wi+1)%words.length; } }
+      typed.textContent=w.slice(0,chi);
+      setTimeout(tick,deleting?45:90);
+    };
+    tick();
+  }
+});
+</script>
+</body>
+</html>
